@@ -1,0 +1,52 @@
+{#- Components shared by the page templates. Tera registers them globally. -#}
+
+{#- Disqus: the thread of one page, or (without a permalink) the comment counts of a list. -#}
+{% component disqus_script(shortname: string, permalink: string = "") %}
+<script type="text/javascript">
+      var disqus_shortname = '{{ shortname }}';
+{%- if permalink %}
+        // var disqus_developer = 1;
+        var disqus_identifier = '{{ permalink }}';
+        var disqus_url = '{{ permalink }}';
+        var disqus_script = 'embed.js';
+{%- else %}
+        var disqus_script = 'count.js';
+{%- endif %}
+    (function () {
+      var dsq = document.createElement('script'); dsq.type = 'text/javascript'; dsq.async = true;
+      dsq.src = '//' + disqus_shortname + '.disqus.com/' + disqus_script;
+      (document.getElementsByTagName('head')[0] || document.getElementsByTagName('body')[0]).appendChild(dsq);
+    }());
+</script>
+{% endcomponent disqus_script %}
+
+{#- The comments section under a post or page. -#}
+{% component comments_section() %}
+  <section>
+    <h1>Comments</h1>
+    <div id="disqus_thread" aria-live="polite"><noscript>Please enable JavaScript to view the <a href="http://disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>
+</div>
+  </section>
+{% endcomponent comments_section %}
+
+{#- Posts grouped by year, as on /archives/ and the category pages. Dates are shown in UTC, as
+    the Jekyll site, built on GitHub's runners, showed them. -#}
+{% component archive_list(posts: array) %}
+{%- set_global year = "" %}
+{%- for post in posts %}
+{%- set this_year = post.date | date(format="%Y", timezone="UTC") %}
+{%- if this_year != year %}
+{%- set_global year = this_year %}
+  <h2>{{ year }}</h2>
+{%- endif %}
+<article>
+<h1><a href="{{ post.path }}">{{ post.title }}</a></h1>
+<time datetime="{{ post.date | date(format="%Y-%m-%dT%H:%M:%S%:z", timezone="UTC") }}" pubdate><span class='month'>{{ post.date | date(format="%b", timezone="UTC") }}</span> <span class='day'>{{ post.date | date(format="%d", timezone="UTC") }}</span> <span class='year'>{{ post.date | date(format="%Y", timezone="UTC") }}</span></time>
+{%- if post.taxonomies.topics %}
+<footer>
+  <span class="categories">posted in {{ post.taxonomies.topics | join(sep="") }}</span>
+</footer>
+{%- endif %}
+</article>
+{%- endfor %}
+{% endcomponent archive_list %}

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+{#- The jekyll-feed feed, at /feed.xml (10 posts), with its entry IDs, https://leons.im/posts/<slug>.
+    Zola also writes one per category, /topics/<name>/feed.xml. Author names only: no address. -#}
+<feed xmlns="http://www.w3.org/2005/Atom"><generator uri="https://www.getzola.org/">Zola</generator><link href="{{ feed_url | safe }}" rel="self" type="application/atom+xml" /><link href="{{ config.base_url | safe }}/" rel="alternate" type="text/html" /><updated>{{ last_updated | date(format="%Y-%m-%dT%H:%M:%S%:z", timezone="UTC") }}</updated><id>{{ feed_url | safe }}</id><title type="html">{{ config.title }}{% if term %} | Category: {{ term.name }}{% endif %}</title><subtitle>{{ config.description }}</subtitle><author><name>{{ config.author }}</name></author>
+{%- for page in pages[:10] %}
+<entry><title type="html">{{ page.title }}</title><link href="{{ page.permalink | safe }}" rel="alternate" type="text/html" title="{{ page.title }}" /><published>{{ page.date | date(format="%Y-%m-%dT%H:%M:%S%:z", timezone="UTC") }}</published><updated>{{ page.date | date(format="%Y-%m-%dT%H:%M:%S%:z", timezone="UTC") }}</updated><id>{{ config.base_url | safe }}/posts/{{ page.slug | safe }}</id><content type="html" xml:base="{{ page.permalink | safe }}"><![CDATA[{{ page.content | replace(from="]]>", to="]]]]><![CDATA[>") | safe }}]]></content><author><name>{{ config.author }}</name></author>
+{%- for topic in page.taxonomies.topics or [] %}<category term="{{ topic }}" />{% endfor -%}
+{%- set summary = page.summary or page.content %}<summary type="html"><![CDATA[{{ summary | striptags | regex_replace(pattern="\\s+", rep=" ") | trim | replace(from="]]>", to="]]]]><![CDATA[>") | safe }}]]></summary></entry>
+{%- endfor %}
+</feed>

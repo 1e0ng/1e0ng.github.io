@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{#- /topics/ did not exist on the Jekyll site; Zola makes it, so it lists the categories. -#}
+{% block title %}Categories - {{ config.title }}{% endblock title %}
+
+{% block content %}
+<div>
+<article role="article">
+  <header>
+    <h1 class="entry-title">Categories</h1>
+  </header>
+  <ul id="category-list">
+{%- for term in terms | sort(attribute="slug") %}
+    <li><a href="{{ term.path }}">{{ term.name }} ({{ term.page_count }})</a></li>
+{%- endfor %}
+  </ul>
+</article>
+</div>
+{% include "partials/sidebar.html" %}
+{% endblock content %}

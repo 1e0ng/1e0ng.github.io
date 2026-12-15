@@ -1,0 +1,56 @@
+# Builds leons.im with Zola and deploys it to GitHub Pages (custom domain leons.im, set in the
+# repository's Pages settings). Every branch and pull request builds; only `source`, the default
+# branch, deploys, and the github-pages environment admits no other branch.
+name: Build and deploy the Zola site
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      # Zola 0.23.6's release archive, checked against the SHA-256 in install-action's manifest at
+      # this pinned commit (x86_64 musl: 7d77a4220a4f699cba2fc0e0c7859f780e887e269159ad4fab90e11ea16c906f).
+      # Without a checked release it fails rather than building Zola from crates.io.
+      - name: Install Zola 0.23.6
+        uses: taiki-e/install-action@796b71f44efba433c90f3fb578eeb2fc2e0c364c # v2.91.2
+        with:
+          tool: zola@0.23.6
+          checksum: true
+          fallback: none
+
+      - name: Build
+        run: zola build
+
+      - name: Upload the site
+        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: public
+
+  deploy:
+    if: github.ref == 'refs/heads/source' && github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    # One deployment at a time; a queued one waits rather than cancelling the running one.
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

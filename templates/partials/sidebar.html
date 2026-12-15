@@ -1,0 +1,48 @@
+{%- set posts_section = get_section(path="posts/_index.md") %}
+{%- set topics_taxonomy = get_taxonomy(kind="topics") %}
+{%- set topics = topics_taxonomy.items | sort(attribute="slug") %}
+{%- set_global most_posts = 1 %}
+{%- for topic in topics %}{% if topic.page_count > most_posts %}{% set_global most_posts = topic.page_count %}{% endif %}{% endfor %}
+<aside class="sidebar">
+    <section>
+  <h1>Recent Posts</h1>
+  <ul id="recent_posts">
+{%- for post in posts_section.pages[:config.extra.recent_posts] %}
+      <li class="post">
+        <a href="{{ post.path }}">{{ post.title }}</a>
+      </li>
+{%- endfor %}
+  </ul>
+</section>
+<section>
+<h1>Sites</h1>
+<ul>
+    <li><a href="http://zhufangzhi.com/">ZhuFangZhi - House Renting Search Engine</a></li>
+    <li><a href="http://smalloj.com/">Small OJ - Online Judge System</a></li>
+    <li><a href="http://www.beautoday.com/">Beautoday - Online Shoes Shopping</a></li>
+    <li><a href="http://aivsai.sinaapp.com/">AI vs AI - Online AI PK System</a></li>
+</ul>
+</section>
+<section>
+<h1>Blogroll</h1>
+<ul>
+    <li><a href="http://wilburding.github.com/">Wilbur Ding's Blog (Chinese)</a></li>
+    <li><a href="http://joshlamar.com/">Music blog of Josh LaMar</a></li>
+    <li><a href="https://tanglao.me/">Tang's Blog (Chinese)</a></li>
+    <li><a href="http://www.zhizhihu.com/">丕子</a></li>
+    <li><a href="http://qingfeng.github.com/">清风のBlog</a></li>
+    <li><a href="http://cnborn.net/">CNBorn--Dharma's truth</a></li>
+    <li><a href="http://www.neugls.info/">Neugls Work Studio</a></li>
+    <li><a href="http://liluo.org/">落</a></li>
+    <li><a href="http://zhangchi.de/">把日子写成歌</a></li>
+    <li><a href="http://bevin.co.nr/">Bevin's Blog</a></li>
+    <li><a href="http://yongyule.com/">永遇乐</a></li>
+</ul>
+</section>
+<section>
+  <h1>Tag Cloud</h1>
+    <span id="tag-cloud">
+{%- for topic in topics %}<a href='/topics/{{ topic.slug }}' style='font-size: {{ 100 + 60 * topic.page_count / most_posts }}%'>{{ topic.name }}({{ topic.page_count }})</a> {% endfor -%}
+    </span>
+</section>
+</aside>

@@ -1,0 +1,4 @@
+User-agent: *
+Disallow:
+
+Sitemap: {{ config.base_url | safe }}/sitemap.xml

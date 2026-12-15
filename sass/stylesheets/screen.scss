@@ -1,0 +1,13 @@
+// Octopress's stylesheet, compiled by Zola into /stylesheets/screen.css.
+// `compass` is the small stand-in in _compass.scss; the plugin glob is spelled out.
+@import "compass";
+@include global-reset;
+
+@import "custom/colors";
+@import "custom/fonts";
+@import "custom/layout";
+@import "base";
+@import "partials";
+@import "plugins/plugins";
+@import "custom/styles";
+@import "custom/code";
