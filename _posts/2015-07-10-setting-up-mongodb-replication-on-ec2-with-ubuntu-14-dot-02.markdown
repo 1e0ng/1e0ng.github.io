@@ -39,7 +39,7 @@ For almost all deployments EBS will be the better choice. For production systems
 
 It is recommended to use individual PIOPS EBS volumes for data (1000 IOPS), journal (250 IOPS), and log (100 IOPS).
 
-So first launch three new EC2 instance and create 3 new EBS volumes for each EC2 instances, and then associates volumes to corresponding EC2 instances.
+So first launch three new EC2 instances and create 3 new EBS volumes for each EC2 instance, and then associate volumes to corresponding EC2 instances.
 
 ### Install mongoDB
 
@@ -52,7 +52,7 @@ $ sudo apt-get update
 $ sudo apt-get install -y mongodb-org
 ```
 
-After successfully installed mongoDB, check mongoDB version:
+After successfully installing mongoDB, check mongoDB version:
 
 ```
 $ mongo --version
@@ -117,7 +117,7 @@ $ sudo chown mongodb:mongodb /data /journal /log
 $ sudo ln -s /journal /data/journal
 ```
 
-### System configuartion for mongoDB production environment
+### System configuration for mongoDB production environment
 
 ```
 $ sudo nano /etc/security/limits.conf
@@ -176,7 +176,7 @@ logappend=true
 sudo service mongod start
 ```
 
-Create administative users:
+Create administrative users:
 
 ```
 mongo
@@ -279,7 +279,7 @@ db.createUser(
 )
 ```
 
-### Creat oplogger user
+### Create oplogger user
 
 ```
 mongo
