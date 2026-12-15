@@ -9,16 +9,16 @@ categories:
 
 Having been bothered by Ubiquiti's HTTPS certificate issue for years, today I finally find some time to resolve this. There are multiple ways to resolve this, but I'm not able to find a perfect solution on the internet, so I write down my solution here.
 
-I'm not going to use a public domain name, neither will I issue a certificate through a public issuer, for example, letencrypt, which I've been vasively used for my public websites. The reason is for me, I don't want my router to be exposed to the public internet, and the less exposion, the better. Setting up a letsencrypt certificate, most probably I need verify I own this domain name and the server, which means I will reveal my public IP address for my router, and that is not my intension.
+I'm not going to use a public domain name, neither will I issue a certificate through a public issuer, for example, letsencrypt, which I've been vasively used for my public websites. The reason is for me, I don't want my router to be exposed to the public internet, and the less exposure, the better. Setting up a letsencrypt certificate, most probably I need to verify I own this domain name and the server, which means I will reveal my public IP address for my router, and that is not my intention.
 
 With that, I'm going to generate a self signed certificate with a generated CA on a domain name I generated dedicated for my router (router.local). Then I will import my CA to my devices that need to access the router. Finally I'll redirect my router's local IP address to a local domain name (router.local).
 
 <!--more-->
 
-Now I'm gonig to show you how to archive all the above step by step.
+Now I'm going to show you how to achieve all the above step by step.
 
 
-### Genaret CA and certifacte for the router
+### Generate CA and certificate for the router
 
 Here is the script. Copy and paste it into a file and run it on a Mac/Linux environment.
 
@@ -104,9 +104,9 @@ cat server.key >> server.pem
    CreateServerPem
 ```
 
-This script will generate several files, and among them, there are 2 files are import to us, `ubntCA.pem` and `server.pem`. The file `ubntCA.pem` is the one we need to import into our devices that need to access the router.
+This script will generate several files, and among them, there are 2 files are important to us, `ubntCA.pem` and `server.pem`. The file `ubntCA.pem` is the one we need to import into our devices that need to access the router.
 
-As an exapmle, to import the CA to a Windows system, run this command on a Command line with Administrator access.
+As an example, to import the CA to a Windows system, run this command on a Command line with Administrator access.
 
 ```
 certutil -addstore -enterprise -f "Root" ubntCA.pem
@@ -122,7 +122,7 @@ We can use `scp` command to copy this file to the router, like this:
 
 Here, USER is the username, and 172.10.0.1 is the IP address of the router.
 
-Open a ssh connection to the router, and copy the the file to the lighttpd server configuration folder.
+Open a ssh connection to the router, and copy the file to the lighttpd server configuration folder.
 
 
 ```
@@ -142,7 +142,7 @@ sudo /usr/sbin/lighttpd -f /etc/lighttpd/lighttpd.conf
 
 Of course we can modify each client's hosts file to redirect the domain router.local into the IP of the router, in this case, it's 172.10.0.1, but I want to do this in a smarter way, so that each client doesn't need to manually modify the hosts file. I'm going to modify the router itself.
 
-Again ssh into the router and run `configure` command to goin the configuration shell.
+Again ssh into the router and run `configure` command to go in the configuration shell.
 
 Then run the following command:
 
@@ -156,7 +156,7 @@ Probably there is a way to configure this on the Web UI also, but since CLI can 
 
 Now we can access the router on a client side without the certificate error. Just open <https://router.local> on a client that has imported the CA.
 
-Last question is, what if a user open <https://172.10.0.1> which is the IP address of the router? They will still get a SSL certificate error.
+Last question is, what if a user opens <https://172.10.0.1> which is the IP address of the router? They will still get a SSL certificate error.
 
 To resolve the last problem and make this solution perfect, follow the next step.
 
@@ -194,7 +194,7 @@ sudo  killall lighttpd
 sudo /usr/sbin/lighttpd -f /etc/lighttpd/lighttpd.conf
 ```
 
-Now, <https://172.10.0.1> will be redirectd to <https://router.local> without a certificate warning.
+Now, <https://172.10.0.1> will be redirected to <https://router.local> without a certificate warning.
 
 ### Permanently save the cert file configuration for lighttpd
 
@@ -230,5 +230,5 @@ By the way, you should always set the `listen-address` to a local IP address for
 
 ### Finally
 
-Conguratulations, you find a perfect solution!
+Congratulations, you find a perfect solution!
 

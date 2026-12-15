@@ -36,7 +36,7 @@ For switches, the security is less critical because we usually access them from 
 
 ## 2. Reliability
 
-From my personal experience, MikroTik is slightly better than Ubiquiti on this. It might because I purchased an Edge Switch 2 years ago, and before the new `v1.8.3` release, I was hit several times by this issue:
+From my personal experience, MikroTik is slightly better than Ubiquiti on this. It might be because I purchased an Edge Switch 2 years ago, and before the new `v1.8.3` release, I was hit several times by this issue:
 
 https://community.ui.com/questions/Losing-access-to-switches-Regulary-Regreting-buying-Ubiquiti/5202e750-f497-40d0-a00d-908c8c2a3d0a
 
@@ -98,7 +98,7 @@ One example is the comparison between CRS326-24G-2S+RM and ES-24-LITE we just ta
 
 Another example is MikroTik CRS354-48G-4S+2Q+RM (suggested price $499) and Ubiquiti ES-48-LITE (suggested price $460). CRS354-48G-4S+2Q+RM has 48 Gigabit Ethernet ports, 4 10-Gigabit SFP+ ports, and 2 40-Gigabit QSFP ports. In comparison, ES-48-LITE only has 48 Gigabit Ethernet ports, 2 Gigabit SFP ports and 2 10-Gigabit SFP+ ports.
 
-There is also one product I have found that Ubiquiti has an advantage over MikroTik. MikroTik CRS312-4C+8XG-RM (suggested price $599) and Ubiquiti US‑16‑XG ($599 but out of stock at the moment 30 May 2020). CRS312-4C+8XG-RM has 4 Combo 10-Gigabit Ethernet/SFP+ ports (for each of the Combo port, users can choose to use a 10-Gigabit Ethernet port, or a 10-Gigabit SFP+ port), and 8 10-Gigabit Ethernet ports. In comparison, US‑16‑XG has 12 10-Gigabit SFP+ ports and 4 10-Gigabit Ethernet ports.
+There is also one product I have found that Ubiquiti has an advantage over MikroTik. MikroTik CRS312-4C+8XG-RM (suggested price $599) and Ubiquiti US‑16‑XG ($599 but out of stock at the moment 30 May 2020). CRS312-4C+8XG-RM has 4 Combo 10-Gigabit Ethernet/SFP+ ports (for each of the Combo ports, users can choose to use a 10-Gigabit Ethernet port, or a 10-Gigabit SFP+ port), and 8 10-Gigabit Ethernet ports. In comparison, US‑16‑XG has 12 10-Gigabit SFP+ ports and 4 10-Gigabit Ethernet ports.
 
 ## 6. Scalability
 
@@ -119,7 +119,7 @@ Ubiquiti is slightly better than MikroTik in terms of user experience.
 
 MikroTik provides a native desktop app called WinBox, but sadly it only supports Windows, and it won't work on a Mac OS, especially for the newer versions even the Wine solution won't work. WinBox is very useful when sometimes users make some stupid mistakes on IP addresses. It can connect to routers/switches without an IP address! How? It connects directly with MAC addresses. That's a feature that Ubiquiti doesn't provide. For Ubiquiti devices, in case we mess up with IP addresses, the only way is to reset to factory settings and start over again. Professional network engineers probably make IP mistakes very rarely, but as a non-professional engineer, I made such mistakes several times.
 
-Both MikroTik and Ubiquiti provide Web and CLI (Command-Line Interface) management. MikroTik UI is more straight forward while Ubiquiti UI looks well designed by UI/UX designers and maybe also product managers instead of coming out from software engineers alone.
+Both MikroTik and Ubiquiti provide Web and CLI (Command-Line Interface) management. MikroTik UI is more straightforward while Ubiquiti UI looks well designed by UI/UX designers and maybe also product managers instead of coming out from software engineers alone.
 
 Again, the UNMS is more user friendly when managing more than 10 devices. UNMS is fantastic, and once you tried, maybe you would never want to go back to the old days. UNMS itself makes Ubiquiti's user experience better than MikroTik.
 
@@ -131,9 +131,9 @@ MikroTik products tend to provide redundancies in power sources. As an example, 
 
 As an extreme example, MikroTik CRS305-1G-4S+IN even has 2 DC inputs and also a POE in, which technically makes it a triple power supply switch.
 
-Sometimes, the preference of the power method depends on whether we put the device into a rack. Usually, for a rack-mountable device, we prefer an AC power than a DC, because with a DC power, the adapter is quite big and it's not that easy to find a place to plug it into a rack. However, for none-rack-mount devices, a DC power is more cost-effective.
+Sometimes, the preference of the power method depends on whether we put the device into a rack. Usually, for a rack-mountable device, we prefer an AC power than a DC, because with a DC power, the adapter is quite big and it's not that easy to find a place to plug it into a rack. However, for non-rack-mount devices, a DC power is more cost-effective.
 
-UnifiSwitch-24 has one AC input, which is better than CSS326-24G-2S+RM, but the later has a POE in, which the former doesn't have.
+UnifiSwitch-24 has one AC input, which is better than CSS326-24G-2S+RM, but the latter has a POE in, which the former doesn't have.
 
 I can't say which is better, but it depends on what you need and what you prefer.
 
@@ -148,5 +148,5 @@ Both MikroTik and Ubiquiti have limited technical support. Most of the time, we 
 
 ### 11. Rack Mount
 
-Ubiquiti's most devices are rack-mountable, with an additional rack mount kit, which they sell it separately. MikroTik has rack-mount versions for their products, with an RM in the affix in the product name, for example, RB4011iGS+RM; and also, it has none-rack-mount versions, for example, CCR1009-7G-1C-PC.
+Ubiquiti's most devices are rack-mountable, with an additional rack mount kit, which they sell it separately. MikroTik has rack-mount versions for their products, with an RM in the affix in the product name, for example, RB4011iGS+RM; and also, it has non-rack-mount versions, for example, CCR1009-7G-1C-PC.
 

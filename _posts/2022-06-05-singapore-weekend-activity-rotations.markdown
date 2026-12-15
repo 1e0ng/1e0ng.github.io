@@ -12,11 +12,11 @@ categories:
 - Sentosa Luge & Beach Play
 - Sentosa Cable Car & Beach Play
 - Pulau Ubin Cycling
-- Saint John's Island & Kasu Ireland
+- Saint John's Island & Kusu Island
 - Bukit Batok Nature Park
 - Bukit Timah Nature Reserve
 <!--more-->
-- MacRichie Reservoir Park
+- MacRitchie Reservoir Park
 - East Coast Park
 - West Coast Park
 - Chinese Garden & Lakeside Gardens
@@ -39,7 +39,7 @@ categories:
 - Asian Civilisations Museum
 - ArtScience Museum at Marina Bay Sands
 - The Intan
-- Lee Kong Chian Natual History Museum
+- Lee Kong Chian Natural History Museum
 - Indian Heritage Centre
 - Former Ford Factory
 - Mint Museum of Toys
