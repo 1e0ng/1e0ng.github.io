@@ -3,7 +3,7 @@ comments: true
 date: 2012-09-22 22:43:52
 layout: post
 slug: resolve-error-version-number-does-not-start-with-digit
-title: Resolve Error "version number does not start with digit
+title: Resolve Error "version number does not start with digit"
 wordpress_id: 1063
 categories:
 - Linux

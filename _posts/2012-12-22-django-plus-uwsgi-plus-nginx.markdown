@@ -36,7 +36,7 @@ Use your package manager to install Nginx, like `apt-get install nginx`, `yum in
 
 ### Django and uWSGI
 
-Since Django is a WSGI already, it's easy to configure. What you need to do is creat a uwsgi.ini file. Here is an example.
+Since Django is a WSGI already, it's easy to configure. What you need to do is create a uwsgi.ini file. Here is an example.
 
 ```
 [uwsgi]
@@ -53,15 +53,15 @@ max-requests=5000
 
 - `socket` is for communication with Nginx.
 - `virtualenv` is the path of your virtual environment.
-- `chdir` is you project folder. For this example, assume you have created a project called mysite in folder /home/leon (`django-admin startproject mysite`).
-- `module` is the entrance to your application. If you use the current version of Django, the `django-admin startproject` command should have genereated a wsgi.py file for you with an `application` variable in it, so just substite `mysite` with your project name.
+- `chdir` is your project folder. For this example, assume you have created a project called mysite in folder /home/leon (`django-admin startproject mysite`).
+- `module` is the entrance to your application. If you use the current version of Django, the `django-admin startproject` command should have generated a wsgi.py file for you with an `application` variable in it, so just substitute `mysite` with your project name.
 - `master` means this uwsgi worker is master.
 - `workers` is the number of uwsgi workers.
 - `pidfile` is the pid of the running uwsgi process. You can use it to stop or reload your uWSGI server.
 
 ### uWSGI and Nginx
 
-You may would like to use a port to connect uWSGI and Nginx, but in this example, let's use a socket, as it's very easy as well plus it don't need to occupy a port.(Someone says it's more efficient with socket than a port in some systems.)
+You may would like to use a port to connect uWSGI and Nginx, but in this example, let's use a socket, as it's very easy as well plus it doesn't need to occupy a port.(Someone says it's more efficient with socket than a port in some systems.)
 
 For example we use `socket=/var/run/uwsgi.sock` in the uwsgi.ini file, we need to configure nginx like this:
 

@@ -18,14 +18,14 @@ tags:
 
 ---
 
-This is an adaptive color selector. It can dynamically choose which color of checkmark to use. When a light color is chosen, a black checkmark display; while when dark color is chosen, a white checkmark display.
+This is an adaptive color selector. It can dynamically choose which color of checkmark to use. When a light color is chosen, a black checkmark displays; while when dark color is chosen, a white checkmark displays.
 
 Here is a screenshot.
 <!--more-->
 
 [![](/uploads/2012-08-color-selector.png)](/uploads/2012-08-color-selector.png)
 
-To implement this feature, I calculte the luminance of the color and then decide which color of checkmark to use. According to [Wikipedia](http://en.wikipedia.org/wiki/Luminance_(relative)), the formula of lumaninace for RGB color is:
+To implement this feature, I calculate the luminance of the color and then decide which color of checkmark to use. According to [Wikipedia](http://en.wikipedia.org/wiki/Luminance_(relative)), the formula of luminance for RGB color is:
 $$
 Y = 0.2126 R + 0.7152 G + 0.0722 B
 $$

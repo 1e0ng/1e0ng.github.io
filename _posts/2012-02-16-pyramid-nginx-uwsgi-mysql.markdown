@@ -14,7 +14,7 @@ tags:
 - uWSGI
 ---
 
-This article describes how to set an development and production environment for [Pyramid](http://pypi.python.org/pypi/pyramid) web framework on a Linux platform with [Nginx](http://nginx.org/), [uWSGI](http://projects.unbit.it/uwsgi/) and [MySQL](http://www.mysql.com/).
+This article describes how to set a development and production environment for [Pyramid](http://pypi.python.org/pypi/pyramid) web framework on a Linux platform with [Nginx](http://nginx.org/), [uWSGI](http://projects.unbit.it/uwsgi/) and [MySQL](http://www.mysql.com/).
 
 <!--more-->
 
@@ -101,7 +101,7 @@ virtualenvwrapper is a tool to setup a virtual python environment so as to isola
 
 
 
-Depend on your system, the path for this file maybe at /usr/bin/virtualenvwrapper.sh, so just find it. Also add the above line to you .bash_rc file so that you don't need to run this command each time you log in your system.
+Depending on your system, the path for this file may be at /usr/bin/virtualenvwrapper.sh, so just find it. Also add the above line to your .bash_rc file so that you don't need to run this command each time you log in your system.
 
 
 
@@ -114,7 +114,7 @@ Depend on your system, the path for this file maybe at /usr/bin/virtualenvwrappe
 
 
 
-The mkvirtualenv command need to run once. The workon command need to run each time you get into this environment. You can make a variety of environments such env2, env3..., and you can use the workon command to switch between different environments:
+The mkvirtualenv command needs to run once. The workon command needs to run each time you get into this environment. You can make a variety of environments such as env2, env3..., and you can use the workon command to switch between different environments:
 
 
 
@@ -154,7 +154,7 @@ To update instead of install pyramid, use the -U parameter:
 
 
 
-Note from now on, you need not to use sudo to install python packages, because you install python packages in your virtual environment, ie ~/.virtualenv/env1/
+Note from now on, you need not use sudo to install python packages, because you install python packages in your virtual environment, ie ~/.virtualenv/env1/
 
 
 
@@ -203,7 +203,7 @@ Maybe you will encounter some errors, just resolve them. For example it maybe co
 
 
 
-python-mysql is the python driver for mysql. libmysqlclient16 is needed as some python programe need the mysql_config file to work properly with mysql.
+python-mysql is the python driver for mysql. libmysqlclient16 is needed as some python programs need the mysql_config file to work properly with mysql.
 
 
 
@@ -229,7 +229,7 @@ Edit /etc/mysql/my.cnf, adding the following lines under the [mysqld] tag:
 
 
 
-This make mysql server to use utf8 character set. Restart mysql to make the configuration come into effect.
+This makes mysql server to use utf8 character set. Restart mysql to make the configuration come into effect.
 
 
 
@@ -316,7 +316,7 @@ Add a file in /etc/nginx/sites-available/, for example named demo:
 
 
 
-The above code means Nginx accept requests from users on 80 port and forward them to uWSGI server via unix:///tmp/uwsgi.sock. And add a soft link to this file in folder /etc/nginx/sites-enabled:
+The above code means Nginx accepts requests from users on 80 port and forwards them to uWSGI server via unix:///tmp/uwsgi.sock. And add a soft link to this file in folder /etc/nginx/sites-enabled:
 
 
 
@@ -382,7 +382,7 @@ Add the following lines to your production.ini/development.ini file:
 
 
 
-This configure uWSGI to run in daemon mode logging errors to uwsgi.log file and the pid of the master process will be written to pid_5000.pid file.
+This configures uWSGI to run in daemon mode logging errors to uwsgi.log file and the pid of the master process will be written to pid_5000.pid file.
 
 
 
@@ -399,7 +399,7 @@ Now start uWSGI through the command line:
 
 
 
-The --ini-paste-logged option is only availabe in the development version. For the stable version(currently is  1.0.4), use --ini-paste instead.
+The --ini-paste-logged option is only available in the development version. For the stable version(currently is  1.0.4), use --ini-paste instead.
 
 
 
@@ -464,7 +464,7 @@ To stop uWSGI, simply run:
 
 
 
-By default, the alchemy scaffold use sqlite database. Let's replace it with MySQL. Modify the development.ini/production.ini to modify the value of sqlalchemy.url:
+By default, the alchemy scaffold uses sqlite database. Let's replace it with MySQL. Modify the development.ini/production.ini to modify the value of sqlalchemy.url:
 
 
 
@@ -476,7 +476,7 @@ By default, the alchemy scaffold use sqlite database. Let's replace it with MySQ
 
 
 
-### 9. System Tunning
+### 9. System Tuning
 
 
 
