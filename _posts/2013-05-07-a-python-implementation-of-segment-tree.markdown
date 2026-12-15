@@ -13,7 +13,7 @@ Today I need to use a data structure called [Segment Tree](http://en.wikipedia.o
 A segment tree for a set I of n intervals uses $$ O(n \log{n}) $$ storage and can be built in $$ O(n \log{n}) $$ time.
 Segment trees support searching for all the intervals that contain a query point in $$ O(\log{n} + k) $$, k being the number of retrieved intervals or segments.
 
-While I search for a Python implementation of segment tree, there is no good ones. So I write one.
+While I search for a Python implementation of segment tree, there are no good ones. So I write one.
 
 <!--more-->
 

@@ -8,14 +8,14 @@ categories:
 - Graphics
 ---
 
-If you search this topic, you find few people are talking about this. Why? because it's too easy to set up an OpenGL project for Mac. But I still write this article, because maybe someone are finding something like a quick start.
+If you search this topic, you find few people are talking about this. Why? because it's too easy to set up an OpenGL project for Mac. But I still write this article, because maybe someone is finding something like a quick start.
 
 Unlike other platforms, in Mac, you don't need to install OpenGL independently. To use OpenGL in Mac, you need to install XCode first.
 
 <!--more-->
 ## Download & Install XCode
 
-Download XCode freely from apple's offical website: [http://developer.apple.com/xcode/](http://developer.apple.com/xcode/).This may cost you some time, because XCode is huge.
+Download XCode freely from apple's official website: [http://developer.apple.com/xcode/](http://developer.apple.com/xcode/).This may cost you some time, because XCode is huge.
 
 ## Create a Project
 
@@ -27,7 +27,7 @@ Input a product name.
 
 ![OpenGL with XCode step 2](/uploads/2013-01-06-step2.png)
 
-Then choose a location for you project and click `Next`.
+Then choose a location for your project and click `Next`.
 
 <!--more-->
 
@@ -195,7 +195,7 @@ int main(int argc, char** argv)
 }
 {% endhighlight %}
 
-The above example is a three-dimentional Gasket. It's an example from the book `Interactive Computer Graphics: A Top-Down Approach (Fourth Edition)`. I rewrite it to make it cooler.
+The above example is a three-dimensional Gasket. It's an example from the book `Interactive Computer Graphics: A Top-Down Approach (Fourth Edition)`. I rewrite it to make it cooler.
 
 ## Run
 

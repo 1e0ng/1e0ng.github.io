@@ -23,7 +23,7 @@ Participants who complete the course and pass the final assessment with a score 
 Once you pass the final assessment you can access your certificate from the My Profile page. Be sure to download and save or print your certificate by the course deadline, since it will no longer be accessible once the course closes.
 {% endquote %}
 
-So I quickly finished the last two chapters of this course. And when I finished the final assessment, there was a few minutes left before the deadline. Forturnately I passed the assessment with a score of 95% and received a course completion certificate.
+So I quickly finished the last two chapters of this course. And when I finished the final assessment, there were a few minutes left before the deadline. Fortunately I passed the assessment with a score of 95% and received a course completion certificate.
 
 Here is the certificate.
 
