@@ -1,0 +1,17 @@
+[package]
+name = "jekyll2zola"
+version = "0.1.0"
+edition = "2024"
+description = "One-off migration of leons.im from Jekyll to Zola: converts the content and checks the result"
+publish = false
+
+[dependencies]
+anyhow = "1.0.105"
+clap = { version = "4.6.10", features = ["derive"] }
+image = { version = "0.25.10", default-features = false, features = ["png", "jpeg"] }
+jiff = "1.1.1"
+regex = "1.13.2"
+toml = "1.2.3"
+ureq = { version = "3.6.0", default-features = false, features = ["native-tls"] }
+walkdir = "3.1.1"
+yaml-rust2 = "0.13.2"
