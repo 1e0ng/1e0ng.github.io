@@ -10,6 +10,8 @@ minify_html = false
 
 # The posts are plain Markdown and HTML, never Tera: some show Liquid or Jinja code.
 skip_content_templating = ["**/*.md"]
+# Jekyll left out dotfiles (MathJax's .gitignore, .npmignore, .travis.yml); so does Zola.
+ignored_static = ["**/.*"]
 
 # /atom.xml is the Octopress feed and /feed.xml the jekyll-feed one; both stay, with their
 # entry IDs. Category feeds are /topics/<name>/atom.xml.
