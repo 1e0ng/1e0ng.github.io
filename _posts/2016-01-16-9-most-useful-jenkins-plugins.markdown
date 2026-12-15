@@ -7,7 +7,7 @@ categories:
 - ci
 ---
 
-To your disappointment, I'm not gonna to show up some theme plugins even though I do think there are much space for Jenkins to improve in this scope. I'm gonna to show you something that really really useful, much more useful than that kind of simple theme plugins.
+To your disappointment, I'm not gonna show up some theme plugins even though I do think there is much space for Jenkins to improve in this scope. I'm gonna show you something that is really really useful, much more useful than that kind of simple theme plugins.
 
 #### Throttle Concurrent Builds Plugin
 

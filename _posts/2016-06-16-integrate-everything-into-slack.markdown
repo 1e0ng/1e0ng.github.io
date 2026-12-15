@@ -26,7 +26,7 @@ You may configure another channel just for QA. For this configuration, constrain
 
 ### Hubot
 
-The above Slack app just track down the task status changes. If someone comment on a task, Slack will not receive the notification. That's because the current Jira app for Slack doesn't support comments feature. I believe it still need some time before we can use this feature. To work around this, we need Hubot.
+The above Slack app just tracks down the task status changes. If someone comments on a task, Slack will not receive the notification. That's because the current Jira app for Slack doesn't support comments feature. I believe it still needs some time before we can use this feature. To work around this, we need Hubot.
 
 Follow this link to install Hubot jira comment <https://github.com/mnpk/hubot-jira-comment>.
 
@@ -42,13 +42,13 @@ Once configured, Jenkins sends messages on failed and successful builds to your 
 
 ### Sentry
 
-Tools like Sentry report on exceptions and log errors that are happening in your application. After adding the appropriate code and build changes, these tools are able to get access to your errors, arggregate them, and report high level stats.
+Tools like Sentry report on exceptions and log errors that are happening in your application. After adding the appropriate code and build changes, these tools are able to get access to your errors, aggregate them, and report high level stats.
 
 Get notified when errors happen.
 
 ### Lunchbox
 
-One of the most often asked question in my team is where are we going for lunch today. With Lunchbox, we can easily propose some places for lunch and vote.
+One of the most often asked questions in my team is where are we going for lunch today. With Lunchbox, we can easily propose some places for lunch and vote.
 
 ### Giphy
 
