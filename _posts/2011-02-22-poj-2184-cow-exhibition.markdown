@@ -17,11 +17,11 @@ tags:
 
 This problem can be solved by two methods
 	
-* Deepth First Search (DFS)
+* Depth First Search (DFS)
 * Dynamic Programming (DP)
 
 <!--more-->
-As I don't know how to pruning, the first method will lead to Time Limit Exceed.
+As I don't know how to prune, the first method will lead to Time Limit Exceeded.
 
 So, … this is my DP method:
 

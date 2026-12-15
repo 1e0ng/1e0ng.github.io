@@ -12,7 +12,7 @@ tags:
 - STL
 ---
 
-By now, the fastest comparison sorting algorithm is $$ Ο(N\log N) $$. The `sort()` function in STL implemented with an optimized quicksort, which is always $$ O(N\log N) $$.
+By now, the fastest comparison sorting algorithm is $$ Ο(N\log N) $$. The `sort()` function in STL is implemented with an optimized quicksort, which is always $$ O(N\log N) $$.
 
 Here is an example:
 

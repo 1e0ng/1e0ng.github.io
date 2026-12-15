@@ -47,7 +47,7 @@ As x is not adjacent to any start point from input, a must be equal to b. (Becau
 (x = d)
 ```
 
-The character precedent to the first "a" should also be "a", because if not the first a showing in above picture is a start point, and x is adjacent to it. Similarly, d and f should also has a precent equal to itself.
+The character precedent to the first "a" should also be "a", because if not the first a showing in above picture is a start point, and x is adjacent to it. Similarly, d and f should also have a precedent equal to itself.
 
 So, let's expand the picture:
 

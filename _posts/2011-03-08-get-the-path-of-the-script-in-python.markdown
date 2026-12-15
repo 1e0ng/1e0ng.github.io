@@ -13,7 +13,7 @@ tags:
 - Script
 ---
 
-There are a lot of methods to get the path of a script in Python, but the following method always work, even you use py2exe or PyInstaller to compile the script to binary executable file.
+There are a lot of methods to get the path of a script in Python, but the following method always works, even if you use py2exe or PyInstaller to compile the script to binary executable file.
 
 <!--more-->
 

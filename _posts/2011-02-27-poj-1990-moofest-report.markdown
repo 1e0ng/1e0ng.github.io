@@ -24,17 +24,17 @@ Here is my resolution:
 
 First, sort cows by v value.
 
-Then, for each cow in ascend order,
+Then, for each cow in ascending order,
 
-calculate  DS : the sum of the differences of distances between this cow and each of the dealted cows.
+calculate  DS : the sum of the differences of distances between this cow and each of the dealt cows.
 The answer is $$ \sum_i{DS_i v_i} $$
 
 How to calculate DS? Use Tree-Structure Array.
 
 Tree-Structure Array may be used to
 
-* store the number of cows that has a smaller $$ x $$ value as $$ N_i $$ for the $$ i $$-th cow.
-* store the sum of $$ x $$ values which is smaller than the $$ x $$ value of the current cow as $$ S_i $$ for the $$ i $$-th cow.
+* store the number of cows that have a smaller $$ x $$ value as $$ N_i $$ for the $$ i $$-th cow.
+* store the sum of $$ x $$ values which are smaller than the $$ x $$ value of the current cow as $$ S_i $$ for the $$ i $$-th cow.
 
 The sum of all $$ x $$ values when dealing the $$ i $$-th cow can be calculated, which we denote as $$ T_i $$.
 

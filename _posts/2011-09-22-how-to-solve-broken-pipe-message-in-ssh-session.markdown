@@ -79,4 +79,4 @@ done
 If you want to connect to your remote machine via SSH without a password, go to [/2011/11/ssh-login-without-password/](/2011/11/ssh-login-without-password/)
 
 ### Update:
-As John replies in the comments, you can also place this line in your ~/.ssh/config file `ServerAliveCountMax = 120` to make your SSH connection stays alive longer.
+As John replies in the comments, you can also place this line in your ~/.ssh/config file `ServerAliveCountMax = 120` to make your SSH connection stay alive longer.

@@ -44,7 +44,7 @@ Instead of using this,
 }
 ```
 
-we'd better to use use this,
+we'd better use this,
 
 ``` css
 .block1 {
