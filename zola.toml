@@ -1,0 +1,44 @@
+# leons.im, built by Zola (https://www.getzola.org). Version pinned in .github/workflows/zola.yml.
+base_url = "https://leons.im"
+title = "Next Spaceship"
+description = "Drive into the future..."
+default_language = "en"
+author = "Liang Sun"
+
+compile_sass = true
+minify_html = false
+
+# The posts are plain Markdown and HTML, never Tera: some show Liquid or Jinja code.
+skip_content_templating = ["**/*.md"]
+
+# /atom.xml is the Octopress feed and /feed.xml the jekyll-feed one; both stay, with their
+# entry IDs. Category feeds are /topics/<name>/atom.xml.
+generate_feeds = true
+feed_filenames = ["atom.xml", "feed.xml"]
+feed_limit = 20
+taxonomies = [{ name = "topics", feed = true }]
+
+generate_sitemap = true
+generate_robots_txt = true
+
+[markdown]
+smart_punctuation = true
+external_links_external = false
+# kramdown put footnotes at the end of the post.
+bottom_footnotes = true
+
+[markdown.highlighting]
+theme = "solarized-light"
+error_on_missing_language = true
+
+[slugify]
+# Post URLs are the Jekyll slugs as they were, underscores included.
+paths = "safe"
+taxonomies = "on"
+anchors = "on"
+
+[extra]
+disqus_shortname = "liangsun"
+google_analytics_id = "UA-34173187-1"
+recent_posts = 10
+search_url = "https://www.google.com/search"

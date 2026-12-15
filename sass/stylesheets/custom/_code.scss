@@ -1,0 +1,40 @@
+// Code blocks from Zola's highlighter (giallo), styled like the rouge blocks of the Jekyll site:
+// a square cream box with a thin border, line numbers right-aligned in front of the code.
+// The token colours are giallo's Solarized Light theme.
+pre.giallo {
+  border: 1px solid $pre-border;
+  border-radius: 0;
+  box-shadow: none;
+  font-size: 13px;
+  line-height: 1.45em;
+  margin-bottom: 1.8em;
+  padding: .8em;
+  overflow-x: auto;
+  code {
+    display: block;
+    font-family: $mono;
+  }
+  // An Octopress code block's title (```` ``` cpp Title ````), as its caption bar.
+  code[data-name]::before {
+    @extend .code-title;
+    content: attr(data-name);
+    display: block;
+    margin: -.8em -.8em .8em;
+    border-top-left-radius: 0;
+    border-top-right-radius: 0;
+  }
+}
+
+.giallo-l {
+  display: inline-block;
+  min-height: 1lh;
+  width: 100%;
+}
+
+.giallo-ln {
+  display: inline-block;
+  user-select: none;
+  min-width: 2ch;
+  padding-right: 10px;
+  text-align: right;
+}

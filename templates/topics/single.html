@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block title %}Category: {{ term.name }} - {{ config.title }}{% endblock title %}
+{% block description %}Category: {{ term.name }}{% endblock description %}
+
+{% block content %}
+<div>
+<article role="article">
+  <header>
+    <h1 class="entry-title">Category: {{ term.name }}</h1>
+  </header>
+  <div id="blog-archives" class="category">
+{{ <archive_list posts={term.pages} /> }}
+</div>
+</article>
+</div>
+{% include "partials/sidebar.html" %}
+{% endblock content %}

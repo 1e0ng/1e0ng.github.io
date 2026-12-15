@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block title %}{{ page.title }} - {{ config.title }}{% endblock title %}
+{% block description %}{{ page.content | striptags | regex_replace(pattern="\\s+", rep=" ") | trim | truncate(length=150) }}{% endblock description %}
+
+{% block content %}
+<div>
+<article role="article">
+  <header>
+    <h1 class="entry-title">{{ page.title }}</h1>
+{%- if page.date %}
+    <p class="meta">
+</p>
+{%- endif %}
+  </header>
+  {{ page.content | safe }}
+{%- if page.extra.footer is undefined or page.extra.footer %}
+    <footer>
+{%- if page.date %}
+      <p class="meta">
+      </p>
+{%- endif %}
+{%- if page.extra.sharing is undefined or page.extra.sharing %}
+        <div class="sharing">
+</div>
+{%- endif %}
+    </footer>
+{%- endif %}
+</article>
+{%- if page.extra.comments %}
+{{ <comments_section /> }}
+{%- endif %}
+</div>
+{% include "partials/sidebar.html" %}
+{% endblock content %}
+
+{% block disqus %}
+{%- if page.extra.comments %}
+{{ <disqus_script shortname={config.extra.disqus_shortname} permalink={page.permalink} /> }}
+{%- elif page.extra.comments is undefined %}
+{{ <disqus_script shortname={config.extra.disqus_shortname} /> }}
+{%- endif %}
+{% endblock disqus %}

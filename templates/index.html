@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="blog-index">
+{%- for post in paginator.pages %}
+    <article>
+  <header>
+      <h1 class="entry-title"><a href="{{ post.path }}">{{ post.title }}</a></h1>
+      <p class="meta">
+{%- if post.extra.comments != false %}
+           | <a href="{{ post.path }}#disqus_thread"
+             data-disqus-identifier="{{ post.permalink }}">Comments</a>
+{%- endif %}
+      </p>
+  </header>
+{#- A post with `<!--more-->` shows what comes before it, even nothing; one without shows all. #}
+  <div class="entry-content">{% if post.summary is string %}{{ post.summary | safe }}{% else %}{{ post.content | safe }}{% endif %}</div>
+    </article>
+{%- endfor %}
+  <div class="pagination">
+{%- if paginator.next %}
+      <a class="prev" href="{{ paginator.next }}">&larr; Older</a>
+{%- endif %}
+    <a href="/archives">Blog Archives</a>
+{%- if paginator.previous %}
+    <a class="next" href="{{ paginator.previous }}">Newer &rarr;</a>
+{%- endif %}
+  </div>
+</div>
+{% include "partials/sidebar.html" %}
+{% endblock content %}

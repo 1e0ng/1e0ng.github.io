@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block title %}{{ page.title }} - {{ config.title }}{% endblock title %}
+{% block description %}{{ page.content | striptags | regex_replace(pattern="\\s+", rep=" ") | trim | truncate(length=150) }}{% endblock description %}
+
+{% block content %}
+<div>
+<article class="hentry" role="article">
+  <header>
+      <h1 class="entry-title">{{ page.title }}</h1>
+      <p class="meta">
+{%- if page.extra.comments != false %}
+           | <a href="#disqus_thread"
+             data-disqus-identifier="{{ page.permalink }}">Comments</a>
+{%- endif %}
+      </p>
+  </header>
+<div class="entry-content">{{ page.content | safe }}</div>
+  <footer>
+    <p class="meta">
+<span class="byline author vcard">Posted by <span class="fn">{{ config.author }}</span></span>
+{%- if page.taxonomies.topics %}
+<span class="categories">
+    {{ page.taxonomies.topics | join(sep="") }}
+</span>
+{%- endif %}
+    </p>
+      <div class="sharing">
+</div>
+    <p class="meta">
+{#- Sorted by date, Zola's `higher` is the older post (Jekyll's "previous"), `lower` the newer. #}
+{%- if page.higher %}
+        <a class="basic-alignment left" href="{{ page.higher.path }}" title="Previous Post: {{ page.higher.title }}">&laquo; {{ page.higher.title }}</a>
+{%- endif %}
+{%- if page.lower %}
+        <a class="basic-alignment right" href="{{ page.lower.path }}" title="Next Post: {{ page.lower.title }}">{{ page.lower.title }} &raquo;</a>
+{%- endif %}
+    </p>
+  </footer>
+</article>
+{%- if page.extra.comments %}
+{{ <comments_section /> }}
+{%- endif %}
+</div>
+{% include "partials/sidebar.html" %}
+{% endblock content %}
+
+{% block disqus %}
+{%- if page.extra.comments %}
+{{ <disqus_script shortname={config.extra.disqus_shortname} permalink={page.permalink} /> }}
+{%- endif %}
+{% endblock disqus %}

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+{#- The Octopress feed, at /atom.xml (20 posts) and /topics/<name>/atom.xml (5 posts). Entry IDs
+    are the Jekyll ones, https://leons.im/posts/<slug> without the slash, so feed readers keep
+    the entries they have. The author is a name only: no address. #}
+{%- if term %}
+  <title><![CDATA[Category: {{ term.name | safe }} | {{ config.title | safe }}]]></title>
+{%- else %}
+  <title><![CDATA[{{ config.title | safe }}]]></title>
+{%- endif %}
+  <link href="{{ feed_url | safe }}" rel="self"/>
+  <link href="{{ config.base_url | safe }}/"/>
+  <updated>{{ last_updated | date(format="%Y-%m-%dT%H:%M:%S%:z", timezone="UTC") }}</updated>
+  <id>{{ config.base_url | safe }}/</id>
+  <author>
+    <name><![CDATA[{{ config.author | safe }}]]></name>
+  </author>
+  <generator uri="https://www.getzola.org/">Zola</generator>
+{% for page in pages[:5 if term else 20] %}
+  <entry>
+    <title type="html"><![CDATA[{{ page.title | replace(from="]]>", to="]]]]><![CDATA[>") | safe }}]]></title>
+    <link href="{{ page.permalink | safe }}"/>
+    <updated>{{ page.date | date(format="%Y-%m-%dT%H:%M:%S%:z", timezone="UTC") }}</updated>
+    <id>{{ config.base_url | safe }}/posts/{{ page.slug | safe }}</id>
+    <content type="html"><![CDATA[{{ page.content | replace(from="]]>", to="]]]]><![CDATA[>") | safe }}]]></content>
+  </entry>
+{%- endfor %}
+</feed>

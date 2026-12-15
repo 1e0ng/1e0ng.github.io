@@ -1,0 +1,116 @@
+// The parts of Compass that Octopress's Sass uses, for Zola's built-in Sass compiler (grass),
+// which has no Compass. They write the standard properties; the vendor-prefixed fallbacks
+// Compass added in 2012 for old browsers are left out.
+
+// Images live in /images. Sass cannot read files, so `inline-image` links the image instead of
+// embedding it, and the sizes Compass read from the files are listed here.
+@function image-url($file) {
+  @return url('/images/#{$file}');
+}
+
+@function inline-image($file) {
+  @return url('/images/#{$file}');
+}
+
+$compass-image-sizes: (
+  "rss.png": (22px, 22px),
+  "email.png": (28px, 22px),
+  "code_bg.png": (20px, 26px),
+  "bird_32_gray.png": (32px, 32px),
+  "search.png": (16px, 16px),
+);
+
+@function image-width($file) {
+  @return nth(map-get($compass-image-sizes, $file), 1);
+}
+
+@function image-height($file) {
+  @return nth(map-get($compass-image-sizes, $file), 2);
+}
+
+// `h1, h2, h3, h4, h5, h6`, for interpolation into a selector.
+@function headings($from: 1, $to: 6) {
+  $selector: ();
+  @for $i from $from through $to {
+    $selector: append($selector, unquote("h#{$i}"), comma);
+  }
+  @return $selector;
+}
+
+@mixin global-reset {
+  html, body, div, span, applet, object, iframe, h1, h2, h3, h4, h5, h6, p, blockquote, pre, a, abbr,
+  acronym, address, big, cite, code, del, dfn, em, img, ins, kbd, q, s, samp, small, strike, strong, sub,
+  sup, tt, var, b, u, i, center, dl, dt, dd, ol, ul, li, fieldset, form, label, legend, table, caption,
+  tbody, tfoot, thead, tr, th, td, article, aside, canvas, details, embed, figure, figcaption, footer,
+  header, hgroup, menu, nav, output, ruby, section, summary, time, mark, audio, video {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    font: inherit;
+    font-size: 100%;
+    vertical-align: baseline;
+  }
+  html { line-height: 1; }
+  ol, ul { list-style: none; }
+  table { border-collapse: collapse; border-spacing: 0; }
+  caption, th, td { text-align: left; font-weight: normal; vertical-align: middle; }
+  q, blockquote { quotes: none; }
+  q:before, q:after, blockquote:before, blockquote:after { content: ""; content: none; }
+  a img { border: none; }
+  article, aside, details, figcaption, figure, footer, header, hgroup, main, menu, nav, section, summary {
+    display: block;
+  }
+}
+
+@mixin border-radius($radius) { border-radius: $radius; }
+@mixin border-top-radius($radius) { border-top-left-radius: $radius; border-top-right-radius: $radius; }
+@mixin border-bottom-radius($radius) { border-bottom-left-radius: $radius; border-bottom-right-radius: $radius; }
+@mixin border-bottom-right-radius($radius) { border-bottom-right-radius: $radius; }
+@mixin box-shadow($shadows...) { box-shadow: $shadows; }
+@mixin box-sizing($model) { box-sizing: $model; }
+@mixin background-clip($clip) { background-clip: $clip; }
+@mixin transition($transitions...) { transition: $transitions; }
+@mixin background($layers...) { background: $layers; }
+
+// A property that needed a prefix in 2012; WebKit browsers still want it for masks.
+@mixin experimental($property, $value, $prefixes...) {
+  -webkit-#{$property}: $value;
+  #{$property}: $value;
+}
+
+@mixin link-colors($normal, $hover: false, $active: false, $visited: false, $focus: false) {
+  color: $normal;
+  @if $visited { &:visited { color: $visited; } }
+  @if $focus { &:focus { color: $focus; } }
+  @if $hover { &:hover { color: $hover; } }
+  @if $active { &:active { color: $active; } }
+}
+
+@mixin hover-link {
+  text-decoration: none;
+  &:hover { text-decoration: underline; }
+}
+
+@mixin pie-clearfix {
+  &:after { content: ""; display: table; clear: both; }
+}
+
+@mixin horizontal-list($padding: 4px, $direction: left) {
+  $opposite: if($direction == left, right, left);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  li {
+    list-style-image: none;
+    list-style-type: none;
+    margin-left: 0;
+    white-space: nowrap;
+    float: $direction;
+    padding-left: $padding;
+    padding-right: $padding;
+    &:first-child { padding-#{$direction}: 0; }
+    &:last-child { padding-#{$opposite}: 0; }
+    &.last { padding-#{$opposite}: 0; }
+  }
+}
