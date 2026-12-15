@@ -185,8 +185,8 @@ clean:
 
 ### GPU Miner
 
-To write a GPU Miner with OpenCL is very easy now as all need to do is to implement an algorithm.
-As an exapmle, a GPU Miner for blake2b (from <https://github.com/NebulousLabs/Sia-GPU-Miner/blob/master/sia-gpu-miner.cl>):
+To write a GPU Miner with OpenCL is very easy now as all we need to do is to implement an algorithm.
+As an example, a GPU Miner for blake2b (from <https://github.com/NebulousLabs/Sia-GPU-Miner/blob/master/sia-gpu-miner.cl>):
 
 {% highlight cpp linenos %}
 static inline ulong rotr64( __const ulong w, __const unsigned c ) { return ( w >> c ) | ( w << ( 64 - c ) ); }
@@ -261,7 +261,7 @@ __kernel void nonceGrind(__global ulong *headerIn, __global ulong *nonceOut) {
 }
 {% endhighlight %}
 
-Please note after BitMain released A3 ASIC for blake2b algorithm (<https://www.bitsonline.com/review-antminer-a3-blake-2b-asic-miner/>), it's not profitable anymore to mining blake2b coins with GPU.
+Please note after BitMain released A3 ASIC for blake2b algorithm (<https://www.bitsonline.com/review-antminer-a3-blake-2b-asic-miner/>), it's not profitable anymore to mine blake2b coins with GPU.
 
 Here, this code is only for learning GPU Miner.
 

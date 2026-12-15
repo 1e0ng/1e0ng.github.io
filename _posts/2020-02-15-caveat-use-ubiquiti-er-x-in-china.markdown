@@ -7,7 +7,7 @@ categories:
 - Network
 ---
 
-After reading some articles about Ubiquiti EdegeRouter X, I realize this is a device I have no resistance not to buy it. Gigabyte Ethernet, multi-WAN, configurable by CLI (thus a lot of fun), reasonable price, and most importantly, high reliability. I enjoy exploring configurations, and in the meantime, it's a double-edge knife, if not configured well, it could have a very negative effect on your network performance. In this article, I will describe 2 configurations that could severely affect the performance when using it in China.
+After reading some articles about Ubiquiti EdgeRouter X, I realize this is a device I have no resistance not to buy it. Gigabit Ethernet, multi-WAN, configurable by CLI (thus a lot of fun), reasonable price, and most importantly, high reliability. I enjoy exploring configurations, and in the meantime, it's a double-edge knife, if not configured well, it could have a very negative effect on your network performance. In this article, I will describe 2 configurations that could severely affect the performance when using it in China.
 
 <!--more-->
 
@@ -32,7 +32,7 @@ set system name-server 114.114.114.114
 ```
 (Reference: <https://community.ui.com/questions/PPPoE-and-DNS-issues/c6ea0bb1-9a29-45c4-9aa5-eff94ef9f65b>)
 
-The second issue is not so obvious, and I find this issue by reading the message logs in `/var/log/messages`, sometimes, the load balance became inactive and then after a while became active again, and this happened once a while repeatly.
+The second issue is not so obvious, and I find this issue by reading the message logs in `/var/log/messages`, sometimes, the load balance became inactive and then after a while became active again, and this happened once a while repeatedly.
 
 ```
 $ tail /var/log/messages
