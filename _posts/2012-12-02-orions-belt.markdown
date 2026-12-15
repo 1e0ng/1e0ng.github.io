@@ -8,4 +8,4 @@ categories:
 - Life
 ---
 
-I suddenly realize new year is coming. It's another year. I want to look at the Orion's belt to make sure it is coming and learn how far is it, because when the three stars of Orion's belt are in a line, it's the start a new year. But when I raise my head and look up at the sky, I find nothing except polluted air.
+I suddenly realize new year is coming. It's another year. I want to look at the Orion's belt to make sure it is coming and learn how far is it, because when the three stars of Orion's belt are in a line, it's the start of a new year. But when I raise my head and look up at the sky, I find nothing except polluted air.

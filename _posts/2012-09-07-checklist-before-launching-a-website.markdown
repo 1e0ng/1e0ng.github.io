@@ -33,7 +33,7 @@ Just record these steps for possible uses in the future.
 
   * Use gzip to compress web pages.
 
-  * Use a dedicate domain name and server for images and other static files.
+  * Use a dedicated domain name and server for images and other static files.
 
   * Customize your 404 not found page
 

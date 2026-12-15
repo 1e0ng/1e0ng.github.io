@@ -14,17 +14,17 @@ tags:
 - Robot
 ---
 
-When I was a college student, I participated a contest of mathimatical model. It's a physical problem, which I didn't find the model to solve. While I am studying the Udacity's class Progamming a Robotic Car, and when it comes to PID control, it occurs to me that it's the model exactly to solve the contest's problem!
+When I was a college student, I participated a contest of mathematical model. It's a physical problem, which I didn't find the model to solve. While I am studying the Udacity's class Programming a Robotic Car, and when it comes to PID control, it occurs to me that it's the model exactly to solve the contest's problem!
 
 PID control is really an interesting and excellent algorithm. The detail information can be found at [Wikipedia](http://en.wikipedia.org/wiki/PID_controller). The main point is that the control system has 3 parts: the Proportional, the Integral and the Derivative.
 
-The formular is:
+The formula is:
 
 $$ u(t) = MV(t) = K_pe(t)+K_i\int_0^t \! {e(\tau) \, \mathrm{d}\tau}+K_d\dfrac{d}{dt}e(t) $$
 
 <!--more-->
 
-Here is an example written with Python using PID to control a robot to drive along a circular track, and if the contest comes once more, I would say I have the prefect algorithm. :D
+Here is an example written with Python using PID to control a robot to drive along a circular track, and if the contest comes once more, I would say I have the perfect algorithm. :D
 
 
     # --------------
