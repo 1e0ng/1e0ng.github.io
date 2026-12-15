@@ -49,7 +49,7 @@ export QT_IM_MODULE=scim
 exec gnome-session
 {% endhighlight %}
 
-If your SCIM can startup, but it can't switch to pinyin engine, you can add a line to the .xinitc file:
+If your SCIM can start up, but it can't switch to pinyin engine, you can add a line to the .xinitc file:
 
 {% highlight bash linenos %}
 export XDG_MENU_PREFIX=gnome-

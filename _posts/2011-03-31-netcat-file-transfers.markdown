@@ -63,4 +63,4 @@ In the server we said > filename.back. Any output will be directed to this file.
 
 ------
 
-Update: Why bother to use `netcat` if ssh deamon is running? Just use `scp` to transfer files!
+Update: Why bother to use `netcat` if ssh daemon is running? Just use `scp` to transfer files!

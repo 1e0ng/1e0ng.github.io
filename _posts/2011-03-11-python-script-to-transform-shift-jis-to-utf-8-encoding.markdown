@@ -16,11 +16,11 @@ tags:
 
 ### Update
 
-This blog is obselete, please head forward to this [blog](/posts/transform-all-files-to-utf-8/).
+This blog is obsolete, please head forward to this [blog](/posts/transform-all-files-to-utf-8/).
 
 <hr>
 
-I'm tired of transform shift-jis encoding to UTF-8 encoding for each file in my project these days, so I want to write a script to automatically do this job for me. After searching the Internet, I find it's an easy job with the tool of Python.
+I'm tired of transforming shift-jis encoding to UTF-8 encoding for each file in my project these days, so I want to write a script to automatically do this job for me. After searching the Internet, I find it's an easy job with the tool of Python.
 
 Python, at least 2.6 version, has a library called codecs, and all we have to do is just using this library to read and write files in different encodings.
 
@@ -107,5 +107,5 @@ print "Created for you by Leon on March, 5, 2011."
 raw_input()
 {% endhighlight %}
 
-Actually this script can detect the encoding of files, and transform all files not in utf-8, like shift-jis, gbk, gb2312, asscii(trival) or cp936 etc to utf-8 encoding.
+Actually this script can detect the encoding of files, and transform all files not in utf-8, like shift-jis, gbk, gb2312, ascii(trivial) or cp936 etc to utf-8 encoding.
 

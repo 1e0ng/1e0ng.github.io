@@ -13,7 +13,7 @@ tags:
 - SSH
 ---
 
-Just record this for possbile uses.
+Just record this for possible uses.
 
 <!--more-->
 Install sshd:

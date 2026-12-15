@@ -22,7 +22,7 @@ This is Lena:
 [![](/uploads/2011-03-lena.png)](/uploads/2011-03-lena.png)
 
 
-Now, I want to rotate this picture 30 degree like this:
+Now, I want to rotate this picture 30 degrees like this:
 [![](/uploads/2011-03-Screenshot.png)](/uploads/2011-03-Screenshot.png)
 
 
@@ -117,4 +117,4 @@ hello : hello-world.cpp
 
 
 You may change the angle to rotate to any degree you like.
-As you can see, the picture rotated is aliasing, so if anyone knows how to anti-aliasing, please tell me.
+As you can see, the picture rotated is aliasing, so if anyone knows how to anti-alias, please tell me.

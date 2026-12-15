@@ -16,8 +16,8 @@ tags:
 View the [problem](http://poj.org/problem?id=1260) at POJ.
 It's a problem from a contest in Northwestern Europe, 2002.
 
-This is a classical Dynamic-Programing problem.
-The sate transformation equation is:
+This is a classical Dynamic-Programming problem.
+The state transformation equation is:
 
 <!--more-->
 ```
@@ -26,7 +26,7 @@ f(i)=min{ f(i - k) + [a(i - k + 1) + a(i - k + 2) + ... + a(i) + 10 ] * p(i) }; 
 
 `f(i)` means the lowest possible price needed to buy pearls from class 1 to class `i`;
 `a(i)` means the number of pearls needed to buy in class `i`;
-`p(i)` menas the price of each peal in class `i`;
+`p(i)` means the price of each pearl in class `i`;
 `c` means the number of categories.
 
 The initial condition is:
@@ -43,14 +43,14 @@ You can iteratively calculate `f(i)`, ie from `f(1)` to `f(c)`, or recursively c
 If you want to prove the correctness of the state transformation, continue to the following parts.
 
 1. All pearls in the same class should be bought in a unit.
-Prove: Assume we break them into two parts, and buy one part in class `i`, and buy another in class `j`. Without lost of generous, let `i < j`, if we buy all of them in class `i`, we will pay less money. So this is not the best plan, and we should buy all pearls in the same class in one class.
+Proof: Assume we break them into two parts, and buy one part in class `i`, and buy another in class `j`. Without loss of generality, let `i < j`, if we buy all of them in class `i`, we will pay less money. So this is not the best plan, and we should buy all pearls in the same class in one class.
 
-2. If we buy pearls, which is originally in class `i`, in a higher class `j`, then we must buy all pearls originally in class `k (i < k < j)` in class `j`.
-Prove: Assume there exists some pearls in class k (i < k < j) that is not bought in class `j`. Then they must be bought in class `k`, or in class `p (k< p < j)`, or in class `q (q > j)`.
+2. If we buy pearls, which are originally in class `i`, in a higher class `j`, then we must buy all pearls originally in class `k (i < k < j)` in class `j`.
+Proof: Assume there exist some pearls in class k (i < k < j) that are not bought in class `j`. Then they must be bought in class `k`, or in class `p (k< p < j)`, or in class `q (q > j)`.
 If they are bought in class `k`, then if the pearls in class `i` are bought in class `k`, we will pay less money. So this is not a best plan.
-If they are bought in class `q`, then if they are bought in class `j`, we will pay less money, so this is not an optimistic plan, either.
-If they are bought in class `p`, then there exists some pearls in class `p (k < p < j)` that is not bought in class `j`, and then we replace `i` with `k` replace `k` with `p`, we get the same proposition as the original proposition. Iteratively prove this proposition, and finally this case will falls into one of the above two cases. (Because `p` is monotone increasing and `j` is a limited number, so it's convergence.)
-As all above cases results a contradiction, the assume is not true. Hence it is proved.
+If they are bought in class `q`, then if they are bought in class `j`, we will pay less money, so this is not an optimal plan, either.
+If they are bought in class `p`, then there exist some pearls in class `p (k < p < j)` that are not bought in class `j`, and then we replace `i` with `k` replace `k` with `p`, we get the same proposition as the original proposition. Iteratively prove this proposition, and finally this case will fall into one of the above two cases. (Because `p` is monotone increasing and `j` is a limited number, so it's convergent.)
+As all above cases result in a contradiction, the assumption is not true. Hence it is proved.
 
 
 Source Code to resolve this problem:

@@ -99,7 +99,7 @@ Start nginx:
 $sudo rc.d start nginx
 {% endhighlight %}
 
-and add nginxto auto-start list:
+and add nginx to auto-start list:
 
 ```
 $sudo emacs /etc/rc.conf

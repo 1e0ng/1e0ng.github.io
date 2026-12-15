@@ -13,7 +13,7 @@ tags:
 - Sudoku
 ---
 
-[Sudoku](http://en.wikipedia.org/wiki/Sudoku) is a popular game. Howerver, solving Sudoku is sometimes not so easy, so I wrote a program to help me do this job.
+[Sudoku](http://en.wikipedia.org/wiki/Sudoku) is a popular game. However, solving Sudoku is sometimes not so easy, so I wrote a program to help me do this job.
 
 <!--more-->
 

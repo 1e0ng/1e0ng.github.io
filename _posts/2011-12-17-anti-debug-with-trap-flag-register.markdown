@@ -14,10 +14,10 @@ tags:
 
 Let’s play an interesting [Crack-me](http://en.wikipedia.org/wiki/Crackme) — [muckis’s crackme #2](/uploads/2011-12-crackme2.zip).
 
-When you run the crack-me with a debugger, say OllyDbg, the program pops up a message box saying “What the hell are you doing in my app with a debugger?” and then exists, but when you run the crack-me without a debugger, just double-click on it, it runs normally.
+When you run the crack-me with a debugger, say OllyDbg, the program pops up a message box saying “What the hell are you doing in my app with a debugger?” and then exits, but when you run the crack-me without a debugger, just double-click on it, it runs normally.
 
 <!--more-->
-How does the crack-me do this? Let’s look the disassembling code:
+How does the crack-me do this? Let’s look at the disassembling code:
 
 ```
 Address   Hex dump                     Command                                Comments
@@ -114,6 +114,6 @@ RFLAGS
 32-63	0	Reserved	
 ```
 
-That means when the program is running in normal mode, it runs one step (0×00401045) and then due to the Trap Flag it handles the exception by the Structured Exception Handler and runs into address 0×00401060, which is the right entrance of the program. But if the program is running in debug mode, it runs one step (0×00401045) and it continues to execute the following instructions, because in debug mode, the Trap Flag is ignored. So the program enters the wrong way and exists.
+That means when the program is running in normal mode, it runs one step (0×00401045) and then due to the Trap Flag it handles the exception by the Structured Exception Handler and runs into address 0×00401060, which is the right entrance of the program. But if the program is running in debug mode, it runs one step (0×00401045) and it continues to execute the following instructions, because in debug mode, the Trap Flag is ignored. So the program enters the wrong way and exits.
 
 Even though this method to anti-debug is very weak, it’s practical, simple and classical. Besides it can be used with other methods together to make the debugging of your program more difficult.

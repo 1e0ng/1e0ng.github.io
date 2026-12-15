@@ -19,7 +19,7 @@ $$ X_k = \sum\limits_{n=0}^{N-1}{x_n}\cos{\left[\dfrac{\pi}{N}\left(n+\dfrac12\r
 
 In [JPEG](http://en.wikipedia.org/wiki/JPEG) standard, DCT algorithm is used to transform images to a set of independent parts (to reduce the [entropy](http://en.wikipedia.org/wiki/Entropy)), and only after that can the image be quantized to decrease the number of bits to represent the image.
 
-Note that DCT is a lossless transformation, and only the quantization remove some less important data.
+Note that DCT is a lossless transformation, and only the quantization removes some less important data.
 
 The following demo, which is written in Matlab, demonstrates that DCT is lossless, because data is transformed and then restored to original data.
 

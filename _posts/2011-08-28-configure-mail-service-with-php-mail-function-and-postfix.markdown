@@ -31,7 +31,7 @@ For the sending of large amounts of email, see the » PEAR::Mail,
 and » PEAR::Mail_Queue packages.
 {% endquote %}
 
-Don't worry about that if you use postfix instead of MTA, because postfix handle all mails with a mail queue.
+Don't worry about that if you use postfix instead of MTA, because postfix handles all mails with a mail queue.
 
 
 The PHP function mail is:
@@ -40,7 +40,7 @@ The PHP function mail is:
 bool mail(string $to, string $subject, string $message[, string $additional_headers[, string $additional_parameters]])
 ```
 
-It depends on the system command sendmail. postfix is a portage contains the sendmail command. Though some other portages (like sendmail portage on Ubuntu) also work, I recomment postfix because it's secure, fast, easy to administer drop in replacement for Sendmail (MTA).
+It depends on the system command sendmail. postfix is a portage that contains the sendmail command. Though some other portages (like sendmail portage on Ubuntu) also work, I recommend postfix because it's secure, fast, easy to administer drop in replacement for Sendmail (MTA).
 
 To install postfix on Arch, use this command:
 

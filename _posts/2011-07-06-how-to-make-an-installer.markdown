@@ -21,13 +21,13 @@ There are many tools which can be used to make an installer, like NSIS, Install 
 
 <!--more-->
 
-You can download NSIS at the official website: http://nsis.sourcefore.net, but I recommend you download the Unicode version of NSIS here: http://www.scratchpaper.com, because if your installer is not in English, it will not correctly displayed in some circumstances, for example, your installer is in Chinese, but you want to install it in a English-version Windows, you may see garbled fonts.
+You can download NSIS at the official website: http://nsis.sourcefore.net, but I recommend you download the Unicode version of NSIS here: http://www.scratchpaper.com, because if your installer is not in English, it will not be correctly displayed in some circumstances, for example, your installer is in Chinese, but you want to install it in an English-version Windows, you may see garbled fonts.
 
 ## UAC Problem
 
-On Vista and Windows 7 systems, you should met the UAC problem when you make your installer with NSIS. There IS a NSIS UAC plug-in, and you may download here: http://nsis.sourceforge.net/UAC_plug-in. But in my opinion, this plug-in is not elegant, as it creates a new progress when it elevate privileges, which makes the decompress process appears 2 times, one for each progress.
+On Vista and Windows 7 systems, you should meet the UAC problem when you make your installer with NSIS. There IS an NSIS UAC plug-in, and you may download here: http://nsis.sourceforge.net/UAC_plug-in. But in my opinion, this plug-in is not elegant, as it creates a new progress when it elevates privileges, which makes the decompress process appear 2 times, one for each progress.
 
-The installer of GTalk doesn’t use UAC and it doesn’t need administrative privilege at all! While the installer of QQ (another instant messenger), needs administrative privilege and it can’t install without the privilege. Both of the above installers doesn’t use UAC plugin, assuming they are made with NSIS.
+The installer of GTalk doesn’t use UAC and it doesn’t need administrative privilege at all! While the installer of QQ (another instant messenger), needs administrative privilege and it can’t install without the privilege. Both of the above installers don’t use UAC plugin, assuming they are made with NSIS.
 
 Is there a way between GTalk and QQ? I don’t know. I’m finding a way that if both low and high privilege users can install my software without the ugly UAC plugin.
 
@@ -37,7 +37,7 @@ My test shows the size of my installer reduces about 20 percent when I use 7z to
 
 ## An NSIS Bug
 
-You would loose the focus of your program if you keep dragging the installer window while the progress bar is running until the next window appears.
+You would lose the focus of your program if you keep dragging the installer window while the progress bar is running until the next window appears.
 
 ## NSIS Is Not Cool Enough?
 
