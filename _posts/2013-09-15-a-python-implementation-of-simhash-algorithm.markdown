@@ -8,7 +8,7 @@ categories:
 
 ---
 
-Recently I'm reading an exellent paper: [Detecting Near-Duplicates for Web Crawling](http://www.wwwconference.org/www2007/papers/paper215.pdf), by Gurmeet Singh Manku, Arvind Jain and Anish Das Sarma.
+Recently I'm reading an excellent paper: [Detecting Near-Duplicates for Web Crawling](http://www.wwwconference.org/www2007/papers/paper215.pdf), by Gurmeet Singh Manku, Arvind Jain and Anish Das Sarma.
 
 The interesting of simhash algorithm is its two properties:
 {% quote %}

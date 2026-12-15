@@ -8,10 +8,10 @@ categories:
 
 ---
 
-This is a hot question from Stakoverflow. <http://stackoverflow.com/questions/100003/what-is-a-metaclass-in-python>.
+This is a hot question from Stackoverflow. <http://stackoverflow.com/questions/100003/what-is-a-metaclass-in-python>.
 
 
-Just record the awesome discription.
+Just record the awesome description.
 
 
 <!--more-->

@@ -9,13 +9,13 @@ categories:
 
 ---
 
-More and more websites and abusing web cookies to track users and get private information which they shouldn't get.
-Though we can trust some websites, like Google, to coollect user info for analytics and providing better service,
-we can not trust all websites, especially some in bad reputation. Some company even sell user info.
+More and more websites are abusing web cookies to track users and get private information which they shouldn't get.
+Though we can trust some websites, like Google, to collect user info for analytics and providing better service,
+we can not trust all websites, especially some in bad reputation. Some companies even sell user info.
 So we have to protect ourselves.
 
 
-To disable 3-party cookies if one of the most effective way to protect your privacy when surfing the web.
+To disable 3-party cookies is one of the most effective ways to protect your privacy when surfing the web.
 How to do it? Follow me and I will guide you.
 
 <!--more-->
@@ -44,7 +44,7 @@ or `Block all sites from storing information on this computer`.
 
 ![Disable Flash Cookie](/uploads/disable-flashcookies.png)
 
-Don't forget to Delete all existed flash cookies.
+Don't forget to Delete all existing flash cookies.
 
 If you want to delete all flash data from your hard drive, they are under folder:
 

@@ -18,7 +18,7 @@ Today, I open sourced a project named `shire` via [Github](https://github.com/le
 
 <!--more-->
 
-Why choose Tonado Web and MongoDB?
+Why choose Tornado Web and MongoDB?
 
 As this [slide share](http://www.slideshare.net/ikailan/rapid-web-development-using-tornado-web-and-mongodb) shows,
 for joy and freedom.
