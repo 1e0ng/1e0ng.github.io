@@ -8,7 +8,7 @@ categories:
 
 ---
 
-I became a Dvorak guy. Before that, I had initialized my Mac to a U.S. keyboard layout. After I changed my Mac to Dvorak keyboard layout, everything worked like a charm except the login window was still the U.S. layout. This frustrates me a lot. So today I spend a little time to reslove this issue.
+I became a Dvorak guy. Before that, I had initialized my Mac to a U.S. keyboard layout. After I changed my Mac to Dvorak keyboard layout, everything worked like a charm except the login window was still the U.S. layout. This frustrates me a lot. So today I spend a little time to resolve this issue.
 
 <!--more-->
 
@@ -18,7 +18,7 @@ The easiest way is to re-initialize the system by this command:
 sudo "/System/Library/CoreServices/Setup Assistant.app/Contents/MacOS/Setup Assistant"
 {% endhighlight %}
 
-But in this way, I have to creat a new user, which means I have to do some migration work. I think there must be a elegent way to resolve this. After Googleing a while, I find the solution.
+But in this way, I have to create a new user, which means I have to do some migration work. I think there must be an elegant way to resolve this. After Googling a while, I find the solution.
 
 {% highlight bash linenos %}
 sudo cp /Library/Preferences/com.apple.HIToolbox.plist /tmp/

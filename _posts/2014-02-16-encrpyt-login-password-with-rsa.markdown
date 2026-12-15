@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "Encrpyt Login Password With RSA"
+title: "Encrypt Login Password With RSA"
 date: 2014-02-16 13:30:09 +0800
 comments: true
 categories:
@@ -11,13 +11,13 @@ categories:
 
 ---
 
-Today I'm thinking about questions of those website using http protocol.
-When user logins in a http website, how to protect the password's security.
+Today I'm thinking about questions of those websites using http protocol.
+When user logs in a http website, how to protect the password's security.
 The conclusion is it is not easy to do so, because I haven't figured out a method to prevent the possibility of man-in-the-middle attack without a PKI infrastructure.
 Maybe in the future, with the use of quantum cryptography, we can do that easily, but currently it's hard.
 
 
-Nevertheless, we still can make the process of login more securier.
+Nevertheless, we still can make the process of login more secure.
 One approach is to hash password, and only transmit the digest instead of the plain password.
 To use this method, don't forget to change salt frequently enough.
 But now I want to use another approach, just for fun.
@@ -25,7 +25,7 @@ But now I want to use another approach, just for fun.
 <!--more-->
 
 To implement this, we need two parts. One for the back-end, and the other for the front-end.
-I'm gonna to use a Python server as the back-end and a js script to implement the front-end.
+I'm gonna use a Python server as the back-end and a js script to implement the front-end.
 
 
 ## Python Server
@@ -60,12 +60,12 @@ Enter a message in `Plaintext (string)` and click `encrypt`.
 
 Now we get the encrypted message in `Ciphertext (hex)`.
 
-Pass the ciphertext to Pytho server.
+Pass the ciphertext to Python server.
 
 
-## Python Sever Again
+## Python Server Again
 
-We get the ciphertext, but now we need translate it from hex to str first.
+We get the ciphertext, but now we need to translate it from hex to str first.
 
 ```python
 import re
@@ -81,6 +81,6 @@ plaintext = rsa.decrypt(ciphertext, privkey)
 
 ## Security Notes
 
-This method does not prevent the man-in-the-middle attack, and also if a router between the server and client has been hacked and hackers can it to modify the js file used in the login page.
+This method does not prevent the man-in-the-middle attack, and also if a router between the server and client has been hacked and hackers can use it to modify the js file used in the login page.
 
 

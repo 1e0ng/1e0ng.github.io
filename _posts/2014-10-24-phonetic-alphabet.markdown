@@ -7,7 +7,7 @@ categories:
 - Life
 ---
 
-Today I study phonetic alphabet, which is really helpful the moment like pronounsing B as D.
+Today I study phonetic alphabet, which is really helpful the moment like pronouncing B as D.
 
 <!--more-->
 
