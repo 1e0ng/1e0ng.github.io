@@ -93,7 +93,8 @@ links without a trailing slash.
 
 Not visible: the RSS icon and the feed `<link>` now point at `/atom.xml` (their link was empty); the meta
 description is the post's opening text (it was the title and "| Comments"); the feeds name Zola as generator
-and give the newest post's date as `<updated>`.
+and give the newest post's date as `<updated>`; `sitemap.xml` lists the posts and pages but no longer MathJax's
+21 test pages or `/uploads/Liang-Airbnb.pdf`, which are still served.
 
 Already broken on the live site, and the same on the new one: every post image under `/uploads/20xx-…` and
 `/static/` (the files never came over from the WordPress/Octopress years; 404 today) and the Classic of Poetry
