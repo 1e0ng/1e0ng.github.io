@@ -9,7 +9,7 @@ categories:
 
 ---
 
-First Wiki is a wiki written in Python. I write this because I counln't find a beautiful wiki in Python.
+First Wiki is a wiki written in Python. I write this because I couldn't find a beautiful wiki in Python.
 
 
 First Wiki is based on [shire](https://leons.im/posts/shire/), which is a web framework based on Tornado Web Server, MongoDB and Bootstrap.

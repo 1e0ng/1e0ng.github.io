@@ -78,7 +78,7 @@ It's really a headache problem for a non-local person to tip properly. Before I 
 <td>&gt; 18%</td>
 <td>Super cheap</td>
 <td>15 - 30%</td>
-<td>Tip more if you get off somewhere where they're unlickely to find a customer.</td>
+<td>Tip more if you get off somewhere where they're unlikely to find a customer.</td>
 </tr>
 <tr>
 <td>VALET GUY</td>

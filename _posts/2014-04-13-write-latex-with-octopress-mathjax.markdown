@@ -8,7 +8,7 @@ categories:
 - Math
 ---
 
-The easiest method is to add by Mathjax CDN, but the drawback are it's not always stable and it doesn't work if you want to develop offline and want to preview via the `rake preview` command. So I have to embed a customized version of Mathjax into Octopress. With this method, I can preview equations offline and it's more stable -- it doesn't depend on the public CDN of Mathjax. OK, DIY start.
+The easiest method is to add by Mathjax CDN, but the drawbacks are it's not always stable and it doesn't work if you want to develop offline and want to preview via the `rake preview` command. So I have to embed a customized version of Mathjax into Octopress. With this method, I can preview equations offline and it's more stable -- it doesn't depend on the public CDN of Mathjax. OK, DIY start.
 
 <!--more-->
 
@@ -17,7 +17,7 @@ The easiest method is to add by Mathjax CDN, but the drawback are it's not alway
  Before doing this, it's a good idea to fork Octopress to your own repositories, so that you can make changes on it and save the configuration.
 
 
-With Octopress, it is easy to custom the header file. Open the file `source/_includes/custom/head.html`, and add the following lines:
+With Octopress, it is easy to customize the header file. Open the file `source/_includes/custom/head.html`, and add the following lines:
 
 {% highlight html linenos %}
 <script src="{{ root_url }}/mathjax/unpacked/MathJax.js"></script>
@@ -35,7 +35,7 @@ Here I use my forked MathJax repository, because I did some hack job ;-) Of cour
 
 ## Install rdiscount With LaTeX Support
 
-The official rdiscount doesn't support LaTeX, while there are some other MarkDown rendering engines like kramdown, Pandoc etc, but these soltions either don't support the `$$ ` and ` $$` LaTex delimiters, which is my favourite writing style, or they only support the `$` or `$$` delimiters, and don't support the inline equation, which I can not endure, so I forked it and added LaTeX support. If you want to know how it works: [https://github.com/leonsim/rdiscount/commits/master](https://github.com/leonsim/rdiscount/commits/master).
+The official rdiscount doesn't support LaTeX, while there are some other MarkDown rendering engines like kramdown, Pandoc etc, but these solutions either don't support the `$$ ` and ` $$` LaTex delimiters, which is my favourite writing style, or they only support the `$` or `$$` delimiters, and don't support the inline equation, which I can not endure, so I forked it and added LaTeX support. If you want to know how it works: [https://github.com/leonsim/rdiscount/commits/master](https://github.com/leonsim/rdiscount/commits/master).
 
 
 {% highlight sh linenos %}
