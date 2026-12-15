@@ -10,7 +10,7 @@ categories:
 - Mac OS
 ---
 
-This guides is for casting Android and iPhone Screen onto a Macbook or other computers through a USB cable. If you're searching a wireless solution, this is not. Actually after searching a lot, I find no good solution for wireless cast, so I admit this is a compromise solution. After all, fluency and resolution are more important.
+This guide is for casting Android and iPhone Screen onto a Macbook or other computers through a USB cable. If you're searching a wireless solution, this is not. Actually after searching a lot, I find no good solution for wireless cast, so I admit this is a compromise solution. After all, fluency and resolution are more important.
 
 <!--more-->
 
@@ -28,4 +28,4 @@ This guides is for casting Android and iPhone Screen onto a Macbook or other com
 
 ### Air Play
 
-If your are using a TV supports Air play, you can just Air play your iPhone screen onto your TV.
+If you are using a TV supports Air play, you can just Air play your iPhone screen onto your TV.

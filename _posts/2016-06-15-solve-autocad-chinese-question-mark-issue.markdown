@@ -20,7 +20,7 @@ Chinese text shows as a question mark (?) when opening the file in AutoCAD as op
 
 Often this is caused by a missing font file (.shx). Actually I do have this problem, so I search and find the missing shx called `HZTXT.shx`, and put it under `shx` folder. However, this only solved part of the problem, and some Chinese text still shows as a question mark (?).
 
-Another cause is the TEXT objects.  These objects cannot support multiple langues.  Within the Chinese version of Windows, the one and only language is Chinese.  On this platform, the TEXT object will display the proper characters.  When the file is opened on a non-Chinese operating system, the limitation is encountered.  When there is more than one language on the Windows Operating System, the TEXT object is still set to a different language.
+Another cause is the TEXT objects.  These objects cannot support multiple languages.  Within the Chinese version of Windows, the one and only language is Chinese.  On this platform, the TEXT object will display the proper characters.  When the file is opened on a non-Chinese operating system, the limitation is encountered.  When there is more than one language on the Windows Operating System, the TEXT object is still set to a different language.
 
 ### Solution:
 

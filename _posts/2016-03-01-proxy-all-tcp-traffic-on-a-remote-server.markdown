@@ -9,7 +9,7 @@ categories:
 - Linux
 ---
 
-Even though SOCKS is a higher level protocol and more appropriate for doing proxy thing, there are no easy solution for building a global proxy for a Linux server except doing that on a router. For a remote server, normally a cloud server, it's not always convenient to access the router. So after several tries, I decide drop the SOCKS solution, and simply use Linux's `iptables`.
+Even though SOCKS is a higher level protocol and more appropriate for doing proxy thing, there is no easy solution for building a global proxy for a Linux server except doing that on a router. For a remote server, normally a cloud server, it's not always convenient to access the router. So after several tries, I decide to drop the SOCKS solution, and simply use Linux's `iptables`.
 
 The easiest way I find from my recent research is with [shadowsocks-libev](https://github.com/shadowsocks/shadowsocks-libev). Shadowsocks-libev is a lightweight secured SOCKS5 proxy for embedded devices and low-end boxes. Shadowsocks-libev is written in pure C and only depends on libev and OpenSSL or PolarSSL. The use of mbedTLS is added but still for testing, and it is not officially supported yet.
 
@@ -17,7 +17,7 @@ The easiest way I find from my recent research is with [shadowsocks-libev](https
 
 Note the original shadowsocks doesn't support `ss-redir`, and `shadowsocks-libev` seems to be the only port that supports `ss-redir`. `ss-redir` is different from `ss-local` in that it's TCP protocol rather than SOCKS protocol.
 
-### Install shadsocks-libev on Linux
+### Install shadowsocks-libev on Linux
 
 ```
 git clone https://github.com/leonsim/shadowsocks-libev.git
@@ -66,7 +66,7 @@ iptables -t mangle -A PREROUTING -j SHADOWSOCKS
 ss-redir -u -c /etc/config/shadowsocks.json -f /var/run/shadowsocks.pid
 ```
 
-If the UDP deosn't work, just not use the UDP part, aka only use the TCP part.
+If the UDP doesn't work, just not use the UDP part, aka only use the TCP part.
 
 ### Security Tips
 

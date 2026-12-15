@@ -15,9 +15,9 @@ Which operating system, Windows, Linux or OS X, do you use as the default develo
 
 All those questions can have multiple answers. What you choose show what you believe. For some questions, there exists a best answer, but it's a best answer to most people, someone still believe alternatives and have their reasons.
 
-We human are so small and weak that we don't even know where we come from and why we exist. We can not prove the existence of God and at the same time we can not prove God not exist. We just believe. We just prefer.
+We humans are so small and weak that we don't even know where we come from and why we exist. We can not prove the existence of God and at the same time we can not prove God does not exist. We just believe. We just prefer.
 
-From my personal opinion, the best suit for a start up techinical team is:
+From my personal opinion, the best suit for a start up technical team is:
 
 - OS X for developing OS
 - Gentoo or Red hat based for production OS
@@ -27,6 +27,6 @@ From my personal opinion, the best suit for a start up techinical team is:
 - Jenkins for continuous integration
 - git for version control
 - Bitbucket for code review
-- Slack for instance messaging
+- Slack for instant messaging
 
-There are still so many choices you need to make. Every choice you make makes a parallel universe and thus make you different from all the others.
+There are still so many choices you need to make. Every choice you make makes a parallel universe and thus makes you different from all the others.
