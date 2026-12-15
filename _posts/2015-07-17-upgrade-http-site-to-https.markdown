@@ -9,19 +9,19 @@ categories:
 
 ---
 
-Even though the serieze of HeartBleeding bugs makes HTTPS (SSL) look vulnerable, I still believe after bugs fixed, HTTPS is more secure than HTTP. Actually we can archieve this in a few simple steps with technologies like OpenSSL, free certificate provider, nginx configuration.
+Even though the series of HeartBleeding bugs makes HTTPS (SSL) look vulnerable, I still believe after bugs are fixed, HTTPS is more secure than HTTP. Actually we can achieve this in a few simple steps with technologies like OpenSSL, free certificate provider, nginx configuration.
 
 <!--more-->
 
 ### Register an account at StartSSL
 
-StartSSL is one of websites providing free digital certificates for websites and is my favourate one after experiencing several providers. Though the UI and UX are not so good, the function is good, and that's enough for free :-D
+StartSSL is one of websites providing free digital certificates for websites and is my favourite one after experiencing several providers. Though the UI and UX are not so good, the function is good, and that's enough for free :-D
 
-Open <https://www.startssl.com>, click `Control Panel` and `Sign-up` an account. Input some information to prove that you are a human being. Wait for some time, and you will receive an email that account get registered successfully.
+Open <https://www.startssl.com>, click `Control Panel` and `Sign-up` an account. Input some information to prove that you are a human being. Wait for some time, and you will receive an email that account gets registered successfully.
 
 ### Back up p12 file
 
-This is critical important. Back up a p12 file for the account in StartSSL. For Mac user, you need to export this via `Key Chain`.
+This is critically important. Back up a p12 file for the account in StartSSL. For Mac user, you need to export this via `Key Chain`.
 
 ### Email Address Validation
 
@@ -41,9 +41,9 @@ openssl req -new -sha256 -key ~/DOMAIN.key -out ~/DOMAIN.csr
 
 ### Retrieve certificate with CSR
 
-Open StartSSL, and find `Certificate Wizard`. In Certifiate Target select box, choose `Web Server SSL/TLS Certifiate`. Skip the following step, because you have already generated a CSR. Submit the CSR, and download the certificate. Download intermediate and ca files as well.
+Open StartSSL, and find `Certificate Wizard`. In Certificate Target select box, choose `Web Server SSL/TLS Certifiate`. Skip the following step, because you have already generated a CSR. Submit the CSR, and download the certificate. Download intermediate and ca files as well.
 
-Concate DOMAIN certificate, intermediate certificate and ca certificate.
+Concatenate DOMAIN certificate, intermediate certificate and ca certificate.
 
 ```
 sudo cat DOMAIN.crt intermediate.pem ca.pem > /etc/ssl/DOMAIN.crt
@@ -106,7 +106,7 @@ server {
 }
 
 ```
-Here the location / is an example to use nginx as a reverse proxy. Substitude that with what you need.
+Here the location / is an example to use nginx as a reverse proxy. Substitute that with what you need.
 
 Restart or reload nginx
 

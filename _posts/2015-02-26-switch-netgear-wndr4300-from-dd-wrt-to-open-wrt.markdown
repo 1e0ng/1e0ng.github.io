@@ -7,7 +7,7 @@ categories:
 - Network
 ---
 
-DD-WRT is a really nice way to free your router. It has a polished web interface, gives you far greater control than most proprietary firmware, and is supported on a large number of devices. However, Open-WRT is better! In my installed version of DD-WRT, ssh doesn't work, and I can not install an external driver like rtl8187 for my Alfa AWUS036H. After seaching Google for some time, I realise that I need to change the operating system, even though installing DD-WRT cost me several hours.
+DD-WRT is a really nice way to free your router. It has a polished web interface, gives you far greater control than most proprietary firmware, and is supported on a large number of devices. However, Open-WRT is better! In my installed version of DD-WRT, ssh doesn't work, and I can not install an external driver like rtl8187 for my Alfa AWUS036H. After searching Google for some time, I realise that I need to change the operating system, even though installing DD-WRT cost me several hours.
 
 <!--more-->
 
@@ -71,11 +71,11 @@ If this happens, just power the unit off for about 30 seconds. In fact it might 
 
 ## Security is Important
 
-To automatical encryption for a foregin IP while accessing domestic IP directly, just install some packages and do some configuration. Search Shadowsocks for Open-WRT and ChianDNS. There is a perfect solution there.
+To automatical encryption for a foreign IP while accessing domestic IP directly, just install some packages and do some configuration. Search Shadowsocks for Open-WRT and ChinaDNS. There is a perfect solution there.
 
 ## SSH
 
-Of course it works. To prove it wroks:
+Of course it works. To prove it works:
 
 ```
 leon@ls-mbp$  ssh root@10.0.1.1
@@ -103,5 +103,5 @@ Enter 'help' for a list of built-in commands.
 
 ## What about rtl8187
 
-Well, it's too late tonight, I will get it work some day, surely.
+Well, it's too late tonight, I will get it to work some day, surely.
 

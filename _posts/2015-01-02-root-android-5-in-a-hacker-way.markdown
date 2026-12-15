@@ -9,7 +9,7 @@ categories:
 
 So why bother to root an Android device?
 
-Because Android's permission control system is so weak and unsatisfied. Any app may apply more permissions than need, and if you really need some apps but don't like to give them some permissions, there is no way to use them with selected permissions unless to root the device. Aother drawback is the battery usage. Apps like to live as long as they can. They don't want to die or be killed. In my experience, the battery usage for a constant time increases almost linearly for the number of apps installed. So to save battery and make a fair enviroment for all apps installed, you need manual control of apps, which needs a root access of a device.
+Because Android's permission control system is so weak and unsatisfied. Any app may apply more permissions than need, and if you really need some apps but don't like to give them some permissions, there is no way to use them with selected permissions unless to root the device. Another drawback is the battery usage. Apps like to live as long as they can. They don't want to die or be killed. In my experience, the battery usage for a constant time increases almost linearly for the number of apps installed. So to save battery and make a fair environment for all apps installed, you need manual control of apps, which needs a root access of a device.
 
 Before ROOTing, install `adb` and `fastboot` from Android's official website.
 <!--more-->

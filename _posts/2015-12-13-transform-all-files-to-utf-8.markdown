@@ -7,10 +7,10 @@ categories:
 - Python
 ---
 
-I wrote a [blog](/posts/python-script-to-transform-shift-jis-to-utf-8-encoding/) several years ago about transform all files in a folder recursively from one encoding to another. Today I decide to solve this issue more completely.
+I wrote a [blog](/posts/python-script-to-transform-shift-jis-to-utf-8-encoding/) several years ago about transforming all files in a folder recursively from one encoding to another. Today I decide to solve this issue more completely.
 
 
-I wrap all this to a Python egg package, upload it to PyPi, and everyone who want to use this don't need to copy & paste code any more. Just install it and use it.
+I wrap all this to a Python egg package, upload it to PyPi, and everyone who wants to use this doesn't need to copy & paste code any more. Just install it and use it.
 
 
 ```
@@ -48,7 +48,7 @@ UTF-16BE   --> UTF-8
 UTF-32     --> UTF-8
 ```
 
-### Advance usage
+### Advanced usage
 
 Use a regular expression to filter out which kinds of files should be transformed.
 

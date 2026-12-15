@@ -43,4 +43,4 @@ Note: If `A.java` depends other external jars other than `original.jar`, Add the
 javac -cp "original.jar;lib/*" com/.../A.java
 ```
 
-It's important to use `lib/*` rather than `lib/*.jar` because the later will not work.
+It's important to use `lib/*` rather than `lib/*.jar` because the latter will not work.

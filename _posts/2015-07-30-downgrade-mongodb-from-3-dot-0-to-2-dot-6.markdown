@@ -10,11 +10,11 @@ categories:
 
 ---
 
-Due to a Meteor bug (actually it's a bug from MongoDB nodejs driver, but the bug has already been fixed by the nodejs driver, while the issue is Meteor is referencing an old version of this driver), I have to downgrade MongoDB from `3.0.5` to `2.6.10`. Normally this is a trival work, but it cost me a whole afternoon to do this, because there are serveral traps in there, so I decide to write this blog to help other people who meet the same issue with me.
+Due to a Meteor bug (actually it's a bug from MongoDB nodejs driver, but the bug has already been fixed by the nodejs driver, while the issue is Meteor is referencing an old version of this driver), I have to downgrade MongoDB from `3.0.5` to `2.6.10`. Normally this is a trivial work, but it cost me a whole afternoon to do this, because there are several traps in there, so I decide to write this blog to help other people who meet the same issue with me.
 
-The main problem is MongoDB 3.0 uses a new version of authentication algorithom `SCRAM-SHA-1`, while 2.6 uses an old version `MONGODB-CR`. Actually there are other methods besides these two. These two are the default configuration. If one upgrades MongoDB from 2.6 to 3.0, the authentication schema version can be upgraded by `authSchemaUpgrade` from 3 to 5, and in the same time the authentication algorithom will be upgraded from `MONGODB-CR` to `SCRAM-SHA-1`. However, when one downgrades MongoDB from 3.0 to 2.6, you can not use `authSchemaUpgrade` to downgrade the authentication schema, and it will remain in 5 and the authentication algorithm will remain in `SCRAM-SHA-1`, which are not supported by MongoDB 2.6. So yes, without additional work, you are not able to log into the database.
+The main problem is MongoDB 3.0 uses a new version of authentication algorithm `SCRAM-SHA-1`, while 2.6 uses an old version `MONGODB-CR`. Actually there are other methods besides these two. These two are the default configuration. If one upgrades MongoDB from 2.6 to 3.0, the authentication schema version can be upgraded by `authSchemaUpgrade` from 3 to 5, and in the same time the authentication algorithm will be upgraded from `MONGODB-CR` to `SCRAM-SHA-1`. However, when one downgrades MongoDB from 3.0 to 2.6, you can not use `authSchemaUpgrade` to downgrade the authentication schema, and it will remain in 5 and the authentication algorithm will remain in `SCRAM-SHA-1`, which are not supported by MongoDB 2.6. So yes, without additional work, you are not able to log into the database.
 
-This article provides a method to solve this issue, which is not documented by MongoDB official website (and appearantly not documented in anywhere).
+This article provides a method to solve this issue, which is not documented by MongoDB official website (and apparently not documented in anywhere).
 
 <!--more-->
 
@@ -83,7 +83,7 @@ Edit each replication set's configuration file, comment out the `keyFile` line, 
 
 Restart all MongoDB instances.
 
-SSH to the primary db, and use `mongo` tool to log into the mongo shell. Without auth, a sing `mongo` command should work. No need to input username or password.
+SSH to the primary db, and use `mongo` tool to log into the mongo shell. Without auth, a single `mongo` command should work. No need to input username or password.
 
 ```
 rs0:PRIMARY> use admin
@@ -94,7 +94,7 @@ rs0:PRIMARY> db.system.users.find()
 ...
 ```
 
-Notice the credential method is `SCRAM-SHA-1`, first let's try drop a user and creat a new user.
+Notice the credential method is `SCRAM-SHA-1`, first let's try to drop a user and create a new user.
 
 ```
 rs0:PRIMARY> db.dropUser('siteUserAdmin')
@@ -164,7 +164,7 @@ Successfully added user: {
 It works.
 
 
-Recreat all users.
+Recreate all users.
 
 Check `rs.status()`. Wait for all sync is complete, then shutdown all databases.
 
