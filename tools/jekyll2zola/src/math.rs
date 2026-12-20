@@ -69,9 +69,9 @@ fn closing_tag_name(text: &str) -> Option<&str> {
 fn opened_before(text: &str, name: &str) -> bool {
     let lower = text.to_ascii_lowercase();
     let open = format!("<{}", name.to_ascii_lowercase());
-    lower.match_indices(&open).any(|(i, _)| {
-        lower[i + open.len()..].starts_with(|c: char| c == '>' || c == '/' || c.is_whitespace())
-    })
+    lower
+        .match_indices(&open)
+        .any(|(i, _)| lower[i + open.len()..].starts_with(|c: char| c == '>' || c == '/' || c.is_whitespace()))
 }
 
 /// The length of a code span (or of an unmatched backtick run) at the start of `text`.
@@ -137,8 +137,27 @@ fn closes_fence(line: &str, ch: char, len: usize) -> bool {
 
 fn is_html_block(text: &str) -> bool {
     const TAGS: &[&str] = &[
-        "<div", "<figure", "<table", "<pre", "<p>", "<p ", "<ul", "<ol", "<script", "<style", "<blockquote",
-        "<iframe", "<center", "<h1", "<h2", "<h3", "<h4", "<h5", "<h6", "<hr", "<!--",
+        "<div",
+        "<figure",
+        "<table",
+        "<pre",
+        "<p>",
+        "<p ",
+        "<ul",
+        "<ol",
+        "<script",
+        "<style",
+        "<blockquote",
+        "<iframe",
+        "<center",
+        "<h1",
+        "<h2",
+        "<h3",
+        "<h4",
+        "<h5",
+        "<h6",
+        "<hr",
+        "<!--",
     ];
     let first = text.trim_start_matches(' ');
     TAGS.iter().any(|tag| first.starts_with(tag))
@@ -233,10 +252,7 @@ mod tests {
 
     #[test]
     fn inline_math_is_escaped_for_commonmark() {
-        assert_eq!(
-            convert("uses $$ O(n \\log{n}) $$ storage\n"),
-            "uses \\\\(O\\(n \\\\log\\{n\\}\\)\\\\) storage\n"
-        );
+        assert_eq!(convert("uses $$ O(n \\log{n}) $$ storage\n"), "uses \\\\(O\\(n \\\\log\\{n\\}\\)\\\\) storage\n");
     }
 
     #[test]

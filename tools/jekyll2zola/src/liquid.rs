@@ -275,7 +275,8 @@ mod tests {
 
     #[test]
     fn an_indented_highlight_stays_inside_its_list_item() {
-        let body = "2. Run:\n\n    {% highlight bash linenos %}\n$ lsblk\n\nNAME\n    {% endhighlight %}\n\n    After.\n";
+        let body =
+            "2. Run:\n\n    {% highlight bash linenos %}\n$ lsblk\n\nNAME\n    {% endhighlight %}\n\n    After.\n";
         assert_eq!(
             convert(body).unwrap(),
             "2. Run:\n\n    ```bash,linenos\n    $ lsblk\n\n    NAME\n    ```\n\n    After.\n"
@@ -290,13 +291,19 @@ mod tests {
 
     #[test]
     fn jsp_is_highlighted_as_java() {
-        assert_eq!(convert("{% highlight jsp linenos %}\n<% x(); %>\n{% endhighlight %}\n").unwrap(), "```java,linenos\n<% x(); %>\n```\n");
+        assert_eq!(
+            convert("{% highlight jsp linenos %}\n<% x(); %>\n{% endhighlight %}\n").unwrap(),
+            "```java,linenos\n<% x(); %>\n```\n"
+        );
     }
 
     #[test]
     fn quote_becomes_one_html_block_without_blank_lines() {
         let body = "Then,\n{%quote%}\n\nFirst line\n\nSecond -----\n{% endquote %}\n\nAfter\n";
-        assert_eq!(convert(body).unwrap(), "Then,\n<div class=\"quote\">\nFirst line\nSecond -----\n</div>\n\n\nAfter\n");
+        assert_eq!(
+            convert(body).unwrap(),
+            "Then,\n<div class=\"quote\">\nFirst line\nSecond -----\n</div>\n\n\nAfter\n"
+        );
     }
 
     #[test]

@@ -33,9 +33,7 @@ pub struct FrontMatter {
 
 /// Splits a Jekyll document into its YAML front matter and its body.
 pub fn split(source: &str) -> Result<(&str, &str)> {
-    let rest = source
-        .strip_prefix("---\n")
-        .context("the document does not start with a `---` front matter line")?;
+    let rest = source.strip_prefix("---\n").context("the document does not start with a `---` front matter line")?;
     let end = rest
         .find("\n---\n")
         .map(|i| (i, i + "\n---\n".len()))
