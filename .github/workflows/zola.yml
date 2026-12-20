@@ -36,9 +36,10 @@ jobs:
         with:
           path: public
 
-  # The converter's formatting (tools/jekyll2zola, Rust; rustfmt.toml at the root), with the rustfmt the runner's image
-  # has: a push that isn't formatted fails. It holds nothing up: the site builds and deploys without it.
-  rustfmt:
+  # The converter (tools/jekyll2zola, Rust; rustfmt.toml at the root), with the Rust the runner's image has: its
+  # formatting, then its warnings, every compiler and clippy warning an error in every target, the tests' included. A
+  # push that isn't formatted, or has a warning, fails. It holds nothing up: the site builds and deploys without it.
+  rust:
     runs-on: ubuntu-24.04
     steps:
       - name: Checkout
@@ -46,6 +47,9 @@ jobs:
 
       - name: cargo fmt --all --check
         run: cargo fmt --all --check --manifest-path tools/jekyll2zola/Cargo.toml
+
+      - name: cargo clippy -D warnings
+        run: cargo clippy --locked --workspace --all-targets --no-deps --manifest-path tools/jekyll2zola/Cargo.toml -- -D warnings
 
   deploy:
     if: github.ref == 'refs/heads/source' && github.event_name != 'pull_request'

@@ -111,8 +111,9 @@ switch, and in this public repository's history.
 ## The converter
 
 `tools/jekyll2zola` (Rust, 59 unit tests: `cargo test`), formatted with rustfmt as the root's `rustfmt.toml` sets it
-(`cargo fmt --all` before a commit; `.git-blame-ignore-revs` lists the commit that only formatted it). It was run
-once, on source b7e36908:
+(`cargo fmt --all` before a commit; `.git-blame-ignore-revs` lists the commit that only formatted it), with no compiler
+or clippy warning (`cargo clippy --locked --workspace --all-targets --no-deps -- -D warnings` before a commit too). It
+was run once, on source b7e36908:
 
 ```
 cargo run --release --manifest-path tools/jekyll2zola/Cargo.toml -- convert --jekyll <jekyll checkout> --content content
@@ -138,9 +139,10 @@ cargo run --release --manifest-path tools/jekyll2zola/Cargo.toml -- convert --je
 `taiki-e/install-action` pinned by commit, which checks the release archive against its SHA-256
 (x86_64 musl: `7d77a4220a4f699cba2fc0e0c7859f780e887e269159ad4fab90e11ea16c906f`) and has no fallback; the build's
 only `run:` is `zola build`. It deploys to Pages only from `source`, which the `github-pages` environment also
-enforces. The `zola` branch's run built in 16 s and skipped the deploy. A job of its own, `rustfmt`, checks the
-converter's formatting (`cargo fmt --all --check`, with the runner image's rustfmt) and fails a push that isn't
-formatted; it holds nothing up, so the site still builds and deploys.
+enforces. The `zola` branch's run built in 16 s and skipped the deploy. A job of its own, `rust`, checks the
+converter's formatting (`cargo fmt --all --check`) and its warnings (`cargo clippy … -- -D warnings`, every target),
+with the runner image's Rust, and fails a push that isn't formatted or has a warning; it holds nothing up, so the site
+still builds and deploys.
 
 Pages is already deployed by Actions, with leons.im as its custom domain, so the switch is one merge of `zola`
 into `source`: it removes the Jekyll workflow and the Zola workflow deploys. Reverting that merge brings Jekyll
