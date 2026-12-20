@@ -255,7 +255,10 @@ mod tests {
 
     #[test]
     fn a_post_without_a_slug_uses_its_file_name() {
-        let path = temp_file("2013-05-07-segment-tree.markdown", "---\nlayout: post\ntitle: T\ndate: 2013-05-07 00:26\n---\nx\n");
+        let path = temp_file(
+            "2013-05-07-segment-tree.markdown",
+            "---\nlayout: post\ntitle: T\ndate: 2013-05-07 00:26\n---\nx\n",
+        );
         let post = convert_post(&path).unwrap();
         assert_eq!(post.slug, "segment-tree");
         assert!(post.text.contains("date = 2013-05-07T00:26:00Z\n"));
