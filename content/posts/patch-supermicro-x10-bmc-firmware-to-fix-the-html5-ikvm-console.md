@@ -80,7 +80,9 @@ x10-ikvm-fix flash --image out/REDFISH_X10_390_20200717_ikvm-fix.bin --bmc https
 x10-ikvm-fix flash --image out/REDFISH_X10_390_20200717_ikvm-fix.bin --bmc https://192.0.2.10 --user ADMIN --cert-sha256 <sha256> --write
 ```
 
-The image that version 0.2.2 builds should have the SHA-256 `1329747cfa984f6501ef65dd3fdbdeac60ef7ab7148abcea78007fec5cad3379`. The tool won't send your BMC password anywhere until the certificate is either trusted by your system or pinned. The preview proxy only listens on 127.0.0.1 unless you tell it otherwise.
+The image that version 0.4.0 builds should have the SHA-256 `e085ef7caa5d60267e8d06535292c295508b55f289b77a4bb2cc661157f94c8e`; for a later version, look in the [README](https://github.com/1e0ng/x10-ikvm-fix#use). Since 0.4.0, the firmware also has a new web server that speaks TLS 1.3 and nothing older. If you still need TLS 1.2, the README says how to stay with 0.3.0.
+
+The tool won't send your BMC password anywhere until the certificate is either trusted by your system or pinned. The preview proxy only listens on 127.0.0.1 unless you tell it otherwise.
 
 ## Risks, and the way back
 
