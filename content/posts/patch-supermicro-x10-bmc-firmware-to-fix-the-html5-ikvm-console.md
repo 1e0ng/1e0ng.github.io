@@ -12,6 +12,8 @@ comments = true
 
 Remember my home server, the Super Micro SYS-7048GR-TR (X10DRG-Q board)? Last time I was [fighting with its fans and the IPMI web portal](/posts/tune-supmermicro-board-fun-speed-with-ipmitool/). This time it was the iKVM console. I finally got annoyed enough to patch the BMC firmware myself. It worked so well that I open-sourced the tool: [x10-ikvm-fix](https://github.com/1e0ng/x10-ikvm-fix). <!--more-->
 
+**Update, 24 December 2026:** don't flash with a version of the tool before 0.2.2. A later flash of mine crashed the BMC in the middle of the update, and the one in this post ran the same risk. [Why it died, and how I got it back](/posts/bring-a-dead-supermicro-x10-bmc-back-without-an-spi-programmer/).
+
 ## Two things that drove me crazy
 
 I type Dvorak, both on my Mac and on the Windows Server running on that box. The HTML5 iKVM console in the BMC's web portal (Remote Control > iKVM/HTML5) garbled everything I typed. It wasn't random, it was consistently wrong, and it took me a while to see why.
@@ -78,7 +80,7 @@ x10-ikvm-fix flash --image out/REDFISH_X10_390_20200717_ikvm-fix.bin --bmc https
 x10-ikvm-fix flash --image out/REDFISH_X10_390_20200717_ikvm-fix.bin --bmc https://192.0.2.10 --user ADMIN --cert-sha256 <sha256> --write
 ```
 
-The built image should have the SHA-256 `ef929299df14369ddfa72100ca52c2f9a6d1b05b39d6c785e4e66894b6a2b5ae`. The tool won't send your BMC password anywhere until the certificate is either trusted by your system or pinned. The preview proxy only listens on 127.0.0.1 unless you tell it otherwise.
+The image that version 0.2.2 builds should have the SHA-256 `1329747cfa984f6501ef65dd3fdbdeac60ef7ab7148abcea78007fec5cad3379`. The tool won't send your BMC password anywhere until the certificate is either trusted by your system or pinned. The preview proxy only listens on 127.0.0.1 unless you tell it otherwise.
 
 ## Risks, and the way back
 
@@ -86,7 +88,7 @@ Flashing a BMC can brick it, so do it at your own risk; the tool comes with no w
 
 1. If the BMC doesn't come back, wait a few more minutes, then pull the server's power and plug it back in.
 2. If the web UI comes back but misbehaves, flash Supermicro's original `REDFISH_X10_390_20200717_unsigned.bin` the same way.
-3. If the web UI doesn't come back at all, run Supermicro's AwUpdate (Windows) or AlUpdate (Linux) from the same zip on the server itself, through the KCS interface.
+3. If the web UI doesn't come back at all, run Supermicro's AwUpdate (Windows) or AlUpdate (Linux) from the same zip on the server itself, through the KCS interface. [Pull the power first](/posts/bring-a-dead-supermicro-x10-bmc-back-without-an-spi-programmer/).
 4. The last resort is an SPI programmer on the BMC's flash chip.
 
 Now I can finally type my password into the console on the first try.
