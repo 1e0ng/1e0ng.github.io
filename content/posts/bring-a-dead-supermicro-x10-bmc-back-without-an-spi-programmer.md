@@ -48,7 +48,7 @@ To be sure, we made it happen again. QEMU can emulate a Supermicro BMC (`supermi
 Two things are different now:
 
 - [x10-ikvm-fix](https://github.com/1e0ng/x10-ikvm-fix) restarts the BMC before it flashes, since version 0.2.2. A BMC that has just started has all its code in memory, and room for the upload. In the emulator, that got through every shortage that had crashed it before.
-- The updater inside the firmware is fixed at the root. Before it erases anything, it reads both filesystems into memory, 22.7 MB, and locks them there. If there isn't room for that, it refuses, erases nothing, and restarts the BMC. That took 1,232 bytes of Rust, in the unused space at the end of one of the firmware's libraries. It isn't in the public tool yet. I want to see it flash my own board first.
+- The updater inside the firmware is fixed at the root. Before it erases anything, it reads both filesystems into memory, 22.7 MB, and locks them there. If there isn't room for that, it refuses, erases nothing, and restarts the BMC. That took 1,232 bytes of Rust, in the unused space at the end of one of the firmware's libraries. It is in x10-ikvm-fix since version 0.3.0, once [it had flashed my own board](#the-first-real-update).
 
 ## Why does this need an SPI programmer?
 
@@ -77,6 +77,12 @@ Why does it take 37 minutes to send 24 MB? KCS takes one message at a time, with
 And yes, 40 seconds in, Windows restarted itself to finish an update. The boot loader had 213,807 bytes by then. It keeps what it has and goes on counting from there, but it has no command that says how much that is, and none to start over. Sending it all again from the beginning would have failed at the end. The count is in the BMC's memory, though, and the server can read that. So our program learned to read the count, compare those bytes with the image, and go on from byte 213,807.
 
 The BMC came back with its settings, its login and its certificate, as if nothing had happened.
+
+## The first real update
+
+The boot loader had given the BMC the fixed updater, but the updater itself had only ever run in the emulator. So that afternoon we flashed the BMC once more, the normal way, over its web page. It restarted first, took the upload in a minute, and wrote the new firmware in 385 seconds. Eleven minutes after we began, it was back with everything it had before, and the server never noticed.
+
+That's one update on one board. But it's the board that had died from it the day before.
 
 ## If yours dies the same way
 
