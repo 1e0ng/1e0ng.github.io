@@ -98,6 +98,8 @@ A few MB is healthy. Hundreds of MB that don't go down again mean that the count
 
 Restarting the Mac gives you one.
 
-Others get one without it: `sudo killall fseventsd`, and macOS starts it again at once. (`launchctl kickstart` is refused by System Integrity Protection.) The catch is that programs that were already listening may miss changes until you start them again. I haven't tried this on my own Mac yet.
+You can also get one without it: `sudo killall fseventsd`, and macOS starts it again at once. (`launchctl kickstart` is refused by System Integrity Protection.) I tried the same signal on my Mac, on macOS 27.3.1, while the process was still healthy. A new one was there after about 0.2 seconds, with 3.5 MB.
+
+The catch is the programs that were already listening. Finder and git's file watcher carried on by themselves. Three open sessions of a command-line tool hadn't come back a minute later, so a program like that may miss changes until you start it again.
 
 The fix itself would be tiny. The counter only has to wrap around instead of stopping, because `& t->mask` takes care of the rest anyway. But that one is Apple's to make.
